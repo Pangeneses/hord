@@ -80,6 +80,14 @@ export class InfoComponent implements OnInit, AfterViewInit, OnChanges, OnDestro
           this.load(payload['docID'] as string);
         }
       });
+    this.routerEventService
+      .on('shop')
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(({ event, payload }) => {
+        if (event === 'load' && payload?.['docID']) {
+          this.load(payload['docID'] as string);
+        }
+      });
   }
 
   ngAfterViewInit(): void {}

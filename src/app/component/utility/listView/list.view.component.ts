@@ -24,8 +24,9 @@ import { UserExtended } from 'src/app/types/user.types';
 import { HtmlDocumentExtended } from 'src/app/types/document.types';
 
 export type ListViewSelection = { id: string; lbl: string };
+export type ListViewBrowse = { category: string; subcategory: string };
 
-const HEADINGS = ['article', 'gallery', 'video', 'stream', 'album'] as const;
+const HEADINGS = ['article', 'gallery', 'video', 'stream', 'album', 'shop'] as const;
 
 @Component({
   selector: 'app-component-list-view',
@@ -42,6 +43,7 @@ export class ListViewComponent implements OnChanges {
   @Input() expandedIco: string = '';
 
   @Output() nodeClick = new EventEmitter<ListViewSelection>();
+  @Output() stemEnter = new EventEmitter<ListViewBrowse>();
 
   private originalNodes: ListViewNode[] = [];
 
@@ -108,6 +110,7 @@ export class ListViewComponent implements OnChanges {
     } else if (this.stack.length === 2) {
       this.subcategoryId = node.id;
       this.fetchAndAppend(node);
+      this.stemEnter.emit({ category: this.categoryId, subcategory: node.label });
     }
   }
 

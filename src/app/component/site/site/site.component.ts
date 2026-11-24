@@ -24,7 +24,7 @@ import { TitleComponent } from '../../utility/title/title.component';
 import { CalendarComponent } from '../../utility/calendar/calendar.component';
 import { FooterComponent } from '../footer/footer.component';
 import { PassportComponent } from '../../passport/passport/passport.component';
-import { ListViewComponent, ListViewSelection } from '../../utility/listView/list.view.component';
+import { ListViewComponent, ListViewSelection, ListViewBrowse } from '../../utility/listView/list.view.component';
 
 import { environment } from 'src/app/environments/environment';
 
@@ -32,7 +32,7 @@ import { categoryTree, isStem, ListViewStem, RoleEnum } from 'src/app/types/enum
 import { UserExtended } from 'src/app/types/user.types';
 import { HtmlDocumentExtended } from 'src/app/types/document.types';
 
-const SECTIONS = ['article', 'gallery', 'video', 'stream', 'album'] as const;
+const SECTIONS = ['article', 'gallery', 'video', 'stream', 'album', 'shop'] as const;
 type Section = (typeof SECTIONS)[number] | '';
 
 const HEADERS = ['compose', 'shoot', 'film', 'broadcast', 'record', 'list'];
@@ -67,7 +67,7 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly LANDING_DOC_ID = '6b05070f8fc7376df8f48591';
 
   readonly navLinks: NavLink[] = [
-    { key: 'shop', label: 'Shop', icon: 'shopping-cart.svg', href: 'https://houseofreddragon.com' },
+    { key: 'shop', label: 'Shop', icon: 'shopping-cart.svg', href: '' },
     { key: 'album', label: 'Album', icon: 'music-4.svg', href: '' },
     { key: 'stream', label: 'Stream', icon: 'tv.svg', href: '' },
     { key: 'video', label: 'Video', icon: 'video.svg', href: '' },
@@ -238,6 +238,11 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   /* ===================== UI ===================== */
+
+  onStemEnter(stem: ListViewBrowse): void {
+    if (!this.section) return;
+    this.routerEventService.emit(this.section, 'browse', stem);
+  }
 
   onNodeClick(selection: ListViewSelection): void {
     if (!this.section) return;

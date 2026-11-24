@@ -15,6 +15,8 @@ import { StreamComponent } from './component/content/stream/stream.component';
 import { BroadcastComponent } from './component/content/broadcast/broadcast.component';
 import { AlbumComponent } from './component/content/album/album.component';
 import { RecordComponent } from './component/content/record/record.component';
+import { ShopComponent } from './component/content/shop/shop.component';
+import { ListComponent } from './component/content/list/list.component';
 
 /************ ROUTES **************/
 
@@ -35,6 +37,8 @@ export const routes: Routes = [
       { path: 'broadcast', component: BroadcastComponent },
       { path: 'album', component: AlbumComponent },
       { path: 'record', component: RecordComponent },
+      { path: 'shop', component: ShopComponent },
+      { path: 'list', component: ListComponent },
     ],
   },
   { path: 'site/:docid', component: SiteComponent },
