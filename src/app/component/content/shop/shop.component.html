@@ -1,30 +1,24 @@
-<div class="ux-container">
-  <div class="ux-nav">
-    @if (isListed) {
-      <div class="ux-nav-btn" appBlink (click)="onBack()">
-        <img class="ux-nav-img" src="/public/icons/chevron-left.svg" alt="Back" />
-      </div>
-      <div class="ux-nav-btn" appBlink (click)="onLink()">
-        <img class="ux-nav-img" src="/public/icons/link.svg" alt="Link" />
-      </div>
-      @if (userRole === RoleEnum.Baphomet && CurrentDoc.userID === CurrentUser?.ID) {
-        <div class="ux-nav-btn" appBlink (click)="onEdit()">
-          <img class="ux-nav-img" src="/public/icons/file-edit.svg" alt="Edit Listing" />
+@if (isSale) {
+  <app-component-sale
+    class="ux-sale"
+    [CurrentUser]="CurrentUser"
+    [CurrentDoc]="CurrentDoc"
+    (back)="onBack()"
+    (edit)="onEdit()"
+  />
+} @else {
+  <div class="ux-container">
+    <div class="ux-nav">
+      @if (userRole === RoleEnum.Baphomet) {
+        <div class="ux-nav-btn" appBlink (click)="onNew()">
+          <img class="ux-nav-img" src="/public/icons/file-plus.svg" alt="New Listing" />
+        </div>
+      } @else {
+        <div class="ux-nav-btn">
+          <img class="ux-nav-img" src="/public/icons/stars.svg" alt="Shop" />
         </div>
       }
-    }
-    @if (userRole === RoleEnum.Baphomet) {
-      <div class="ux-nav-btn" appBlink (click)="onNew()">
-        <img class="ux-nav-img" src="/public/icons/file-plus.svg" alt="New Listing" />
-      </div>
-    } @else if (!isListed) {
-      <div class="ux-nav-btn">
-        <img class="ux-nav-img" src="/public/icons/stars.svg" alt="Shop" />
-      </div>
-    }
-  </div>
-
-  @if (!isListed) {
+    </div>
     <div class="ux-listings">
       @for (doc of listings; track doc.DocumentID) {
         <div class="ux-listing" [class.ux-listing-draft]="doc.draft" (click)="onListing(doc)">
@@ -40,31 +34,5 @@
         <div class="ux-empty">Select a Shop subcategory</div>
       }
     </div>
-  } @else {
-    <div class="ux-content">
-      <div [class.ux-gallery-fullscreen]="isFullscreen" [class.ux-gallery-minscreen]="!isFullscreen">
-        @if (currentMedia) {
-          @if (currentMedia.kind === 'image') {
-            <img class="ux-gallery-img" [src]="IMAGE_REPO + '/image/' + currentMedia.url" />
-          } @else {
-            <video class="ux-gallery-img" [src]="IMAGE_REPO + '/video/' + currentMedia.url" controls></video>
-          }
-        }
-        <div class="ux-gallery-indexer">
-          <div class="ux-gallery-indexer-ico" appBlink (click)="onPrev()">
-            <img class="ux-gallery-indexer-ico-img" src="/public/icons/chevron-left.svg" alt="Prev" />
-          </div>
-          <div class="ux-gallery-indexer-txt">{{ media.length ? mediaIndex + 1 : 0 }}</div>
-          <div class="ux-gallery-indexer-of">OF</div>
-          <div class="ux-gallery-indexer-txt">{{ media.length }}</div>
-          <div class="ux-gallery-indexer-ico" appBlink (click)="onNext()">
-            <img class="ux-gallery-indexer-ico-img" src="/public/icons/chevron-right.svg" alt="Next" />
-          </div>
-        </div>
-        <div class="ux-gallery-fullscreen-ico" (click)="onFullscreen()">
-          <img class="ux-gallery-fullscreen-ico-img" src="/public/icons/fullscreen.svg" alt="Fullscreen" />
-        </div>
-      </div>
-    </div>
-  }
-</div>
+  </div>
+}

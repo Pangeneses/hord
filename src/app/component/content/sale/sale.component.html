@@ -1,0 +1,54 @@
+<div class="ux-container">
+  <div class="ux-nav">
+    <div class="ux-nav-btn" appBlink (click)="onBack()">
+      <img class="ux-nav-img" src="/public/icons/chevron-left.svg" alt="Back" />
+    </div>
+    <div class="ux-nav-btn" appBlink (click)="onLink()">
+      <img class="ux-nav-img" src="/public/icons/link.svg" alt="Link" />
+    </div>
+    @if (canEdit) {
+      <div class="ux-nav-btn" appBlink (click)="onEdit()">
+        <img class="ux-nav-img" src="/public/icons/file-edit.svg" alt="Edit Listing" />
+      </div>
+    }
+  </div>
+
+  <div class="ux-detail">
+    <div class="ux-detail-category">{{ CurrentDoc.category }} / {{ CurrentDoc.subcategory }}</div>
+    <div class="ux-detail-title" [class.ux-detail-draft]="CurrentDoc.draft">{{ CurrentDoc.title }}</div>
+    <div class="ux-detail-desc">{{ CurrentDoc.info }}</div>
+    <div class="ux-detail-date">{{ CurrentDoc.CreatedDate | date: 'MMM d, y' }}</div>
+  </div>
+
+  <div class="ux-content">
+    <div [class.ux-gallery-fullscreen]="isFullscreen" [class.ux-gallery-minscreen]="!isFullscreen">
+      @if (currentMedia) {
+        @if (currentMedia.kind === 'image') {
+          <img class="ux-gallery-img" [src]="IMAGE_REPO + '/image/' + currentMedia.url" />
+        } @else {
+          <video class="ux-gallery-img" [src]="IMAGE_REPO + '/video/' + currentMedia.url" controls></video>
+        }
+      }
+      <div class="ux-gallery-indexer">
+        <div class="ux-gallery-indexer-ico" appBlink (click)="onPrev()">
+          <img class="ux-gallery-indexer-ico-img" src="/public/icons/chevron-left.svg" alt="Prev" />
+        </div>
+        <div class="ux-gallery-indexer-txt">{{ media.length ? mediaIndex + 1 : 0 }}</div>
+        <div class="ux-gallery-indexer-of">OF</div>
+        <div class="ux-gallery-indexer-txt">{{ media.length }}</div>
+        <div class="ux-gallery-indexer-ico" appBlink (click)="onNext()">
+          <img class="ux-gallery-indexer-ico-img" src="/public/icons/chevron-right.svg" alt="Next" />
+        </div>
+      </div>
+      <div class="ux-gallery-fullscreen-ico" (click)="onFullscreen()">
+        <img class="ux-gallery-fullscreen-ico-img" src="/public/icons/fullscreen.svg" alt="Fullscreen" />
+      </div>
+    </div>
+  </div>
+
+  <div class="ux-payment">
+    <div class="ux-payment-title">PURCHASE</div>
+    <div class="ux-payment-body">Payment coming soon</div>
+    <div class="ux-payment-btn ux-payment-btn-disabled">BUY</div>
+  </div>
+</div>

@@ -9,17 +9,17 @@ import { RouterEventService } from 'src/app/service/router.event.service';
 
 import { BlinkDirective } from 'src/app/directive/blink.directive';
 
+import { SaleComponent } from '../sale/sale.component';
+
 import { environment } from 'src/app/environments/environment';
 
 import { UserExtended } from 'src/app/types/user.types';
 import { CategoryEnum, RoleEnum, AllEnum } from 'src/app/types/enum.types';
 import { HtmlDocumentExtended } from 'src/app/types/document.types';
 
-type ShopMedia = { kind: 'image' | 'video'; url: string };
-
 @Component({
   selector: 'app-component-shop',
-  imports: [CommonModule, BlinkDirective],
+  imports: [CommonModule, BlinkDirective, SaleComponent],
   templateUrl: './shop.component.html',
   styleUrl: './shop.component.scss',
 })
@@ -39,9 +39,7 @@ export class ShopComponent implements OnInit, OnDestroy {
 
   CurrentDoc: HtmlDocumentExtended = this.blankDocument();
 
-  isListed = false;
-  isFullscreen = false;
-  mediaIndex = 0;
+  isSale = false;
 
   constructor(
     private userService: UserService,
@@ -61,8 +59,8 @@ export class ShopComponent implements OnInit, OnDestroy {
       .on(this.HEADING)
       .pipe(takeUntil(this.destroy$))
       .subscribe(({ event, payload }) => {
-        if (event === 'load' && payload?.['docID']) {
-          this.load(payload['docID'] as string);
+        if (event === 'load' && payload?.docID) {
+          this.load(payload.docID);
         } else if (event === 'browse' && payload?.category) {
           this.browse(payload.category, payload.subcategory ?? '');
         }
@@ -96,8 +94,7 @@ export class ShopComponent implements OnInit, OnDestroy {
   }
 
   browse(category: string, subcategory: string): void {
-    this.isListed = false;
-    this.isFullscreen = false;
+    this.isSale = false;
     const user = this.CurrentUser;
     const docs$: Observable<HtmlDocumentExtended[]> =
       user?.ID && user.Role === RoleEnum.Baphomet
@@ -113,49 +110,19 @@ export class ShopComponent implements OnInit, OnDestroy {
   load(id: string): void {
     this.documentService.getByID(id).subscribe((doc) => {
       this.CurrentDoc = doc;
-      this.mediaIndex = 0;
-      this.isListed = true;
+      this.isSale = true;
       this.cdr.detectChanges();
     });
   }
 
-  get media(): ShopMedia[] {
-    return [
-      ...this.CurrentDoc.img.filter((u) => u).map((url) => ({ kind: 'image' as const, url })),
-      ...this.CurrentDoc.video.filter((u) => u).map((url) => ({ kind: 'video' as const, url })),
-    ];
-  }
-
-  get currentMedia(): ShopMedia | null {
-    return this.media[this.mediaIndex] ?? null;
-  }
-
-  /* ===================== UI ===================== */
+  /* ===================== NAVIGATION ===================== */
 
   onListing(doc: HtmlDocumentExtended): void {
     this.routerEventService.emit(this.HEADING, 'load', { docID: doc.DocumentID });
   }
 
   onBack(): void {
-    this.isListed = false;
-    this.isFullscreen = false;
-  }
-
-  onPrev(): void {
-    if (this.mediaIndex > 0) this.mediaIndex -= 1;
-  }
-
-  onNext(): void {
-    if (this.mediaIndex < this.media.length - 1) this.mediaIndex += 1;
-  }
-
-  onFullscreen(): void {
-    this.isFullscreen = !this.isFullscreen;
-  }
-
-  onLink(): void {
-    const url = `${window.location.origin}/site/${this.CurrentDoc.DocumentID}`;
-    navigator.clipboard.writeText(url);
+    this.isSale = false;
   }
 
   onEdit(): void {

@@ -55,6 +55,8 @@ export class ListComponent implements OnInit, AfterViewInit, OnChanges, OnDestro
 
   isImage = true;
   isVideo = false;
+
+  private startNew = false;
   isDelete = false;
   isExit = false;
 
@@ -111,6 +113,42 @@ export class ListComponent implements OnInit, AfterViewInit, OnChanges, OnDestro
 
   onExit(): void {
     this.isExit = true;
+  }
+
+  onAbort(): void {
+    this.startNew = false;
+    this.update(false, false, false, false, false);
+  }
+
+  onNew(): void {
+    this.startNew = true;
+    this.isExit = true;
+  }
+
+  private leave(): void {
+    if (this.startNew) {
+      this.startNew = false;
+      this.resetEditor();
+      return;
+    }
+    if (this.CurrentDoc?.DocumentID) {
+      this.route.navigate(['/site', this.CurrentDoc.DocumentID]);
+    } else {
+      this.route.navigate(['/site', this.HEADING]);
+    }
+  }
+
+  private resetEditor(): void {
+    this.CurrentDoc = null;
+    this.imageComponent.resetMedia();
+    this.videoComponent.resetMedia();
+    this.infoComponent.m_title = '';
+    this.infoComponent.m_desc = '';
+    this.infoComponent.categoryComponent.selectedCategory = CategoryEnum.Shop;
+    this.infoComponent.categoryComponent.selectedSubcategory = AllEnum.All;
+    this.isImage = true;
+    this.isVideo = false;
+    this.cdr.detectChanges();
   }
 
   onImage(): void {
@@ -198,7 +236,7 @@ export class ListComponent implements OnInit, AfterViewInit, OnChanges, OnDestro
               this.imageComponent.resetMedia();
               this.videoComponent.resetMedia();
             }
-            if (exit) this.route.navigate(['/site', this.HEADING]);
+            if (exit) this.leave();
           });
         });
         this.isDelete = false;
@@ -213,7 +251,7 @@ export class ListComponent implements OnInit, AfterViewInit, OnChanges, OnDestro
           this.imageComponent.resetMedia();
           this.videoComponent.resetMedia();
         }
-        if (exit) this.route.navigate(['/site', this.HEADING]);
+        if (exit) this.leave();
       });
       this.isDelete = false;
       this.isExit = false;
@@ -239,7 +277,7 @@ export class ListComponent implements OnInit, AfterViewInit, OnChanges, OnDestro
     }
 
     if (exit && !save) {
-      this.route.navigate(['/site', this.HEADING]);
+      this.leave();
     }
 
     this.isDelete = false;

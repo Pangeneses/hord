@@ -12,6 +12,9 @@
       <div class="ux-nav-tab" appBlink (click)="onDelete()">
         <img class="ux-nav-tab-img" src="/public/icons/trash-2.svg" alt="Delete" />
       </div>
+      <div class="ux-nav-tab" appBlink (click)="onNew()">
+        <img class="ux-nav-tab-img" src="/public/icons/file-plus.svg" alt="New Listing" />
+      </div>
       <div class="ux-nav-tab" (click)="onExit()">
         <img class="ux-nav-tab-img" src="/public/icons/x.svg" alt="Exit" />
       </div>
@@ -65,8 +68,8 @@
           <div class="ux-modal-ico" (click)="update(false, false, true, true, true)">
             <img class="ux-modal-ico-img" src="/public/icons/trash-2.svg" alt="Remove" />
           </div>
-          <div class="ux-modal-ico" (click)="update(false, false, false, false, false)">
-            <img class="ux-modal-ico-img" src="/public/icons/x.svg" alt="Remove" />
+          <div class="ux-modal-ico" (click)="onAbort()">
+            <img class="ux-modal-ico-img" src="/public/icons/x.svg" alt="Abort" />
           </div>
         </div>
       </div>
