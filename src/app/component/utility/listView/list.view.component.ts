@@ -89,7 +89,10 @@ export class ListViewComponent implements OnChanges {
   /* ===================== NAVIGATION ===================== */
 
   reset(): void {
-    this.nodes = structuredClone(this.originalNodes);
+    const isShop = this.heading === 'shop';
+    this.nodes = structuredClone(this.originalNodes).filter((n) =>
+      isShop ? n.id === CategoryEnum.Shop : n.id !== CategoryEnum.Shop,
+    );
     this.stack = [];
     this.current = this.nodes;
     this.currentLabel = '';
