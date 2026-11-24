@@ -32,7 +32,7 @@ import { HtmlDocumentExtended } from 'src/app/types/document.types';
   styleUrl: './image.component.scss',
 })
 export class ImageComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
-  readonly IMAGE_REPO: string = environment.endpoints.photography.public;
+  readonly IMAGE_REPO: string = environment.endpoints.cerberus.public;
 
   @Output() image = new EventEmitter<void>();
 

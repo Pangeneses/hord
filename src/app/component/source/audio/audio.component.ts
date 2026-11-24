@@ -32,7 +32,7 @@ import { HtmlDocumentExtended } from 'src/app/types/document.types';
   styleUrl: './audio.component.scss',
 })
 export class AudioComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
-  readonly AUDIO_REPO: string = environment.endpoints.photography.public;
+  readonly AUDIO_REPO: string = environment.endpoints.cerberus.public;
 
   @Output() audio = new EventEmitter<void>();
 

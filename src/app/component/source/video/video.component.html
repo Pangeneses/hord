@@ -11,7 +11,9 @@
       <video class="ux-video-player" [src]="videoURL" controls></video>
     }
   </div>
-  <div class="ux-add" [class.ux-add-disabled]="propertiesArray[index].url" (click)="onClick()">ADD</div>
+  <div class="ux-add" [class.ux-add-disabled]="propertiesArray[index].url" (click)="onClick()">
+    ADD
+  </div>
   <div class="ux-prop">
     <div class="ux-prop-lbl">Type</div>
     <div class="ux-prop-val">{{ propertiesArray[index].type }}</div>
@@ -56,7 +58,7 @@
   <div class="ux-upload-overlay">
     <img
       class="ux-upload-spinner"
-      src="https://crystalphotography.ca/public/Loader.svg"
+      src="https://houseofreddragon.com/public/Loader.svg"
       alt="Uploading"
     />
   </div>

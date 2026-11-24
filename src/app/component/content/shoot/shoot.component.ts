@@ -37,7 +37,7 @@ import { HtmlDocument, HtmlDocumentExtended } from 'src/app/types/document.types
   styleUrl: './shoot.component.scss',
 })
 export class ShootComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
-  readonly IMAGE_REPO: string = environment.endpoints.photography.public;
+  readonly IMAGE_REPO: string = environment.endpoints.cerberus.public;
   readonly HEADING = 'gallery';
 
   @ViewChild(InfoComponent) infoComponent!: InfoComponent;

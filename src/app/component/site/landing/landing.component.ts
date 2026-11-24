@@ -10,7 +10,7 @@ import { environment } from '../../../environments/environment';
   styleUrl: './landing.component.scss',
 })
 export class LandingComponent implements OnInit {
-  readonly IMAGE_REPO = environment.endpoints.photography.public;
+  readonly IMAGE_REPO = environment.endpoints.cerberus.public;
 
   landingUrl = '';
 

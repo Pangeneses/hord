@@ -35,7 +35,7 @@ import { ChatMessage } from 'src/app/types/chat.types';
   styleUrl: './stream.component.scss',
 })
 export class StreamComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
-  readonly IMAGE_REPO: string = environment.endpoints.photography.public;
+  readonly IMAGE_REPO: string = environment.endpoints.cerberus.public;
 
   @ViewChild('livePlayer') livePlayer!: ElementRef<HTMLVideoElement>;
 

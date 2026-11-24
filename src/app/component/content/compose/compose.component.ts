@@ -50,7 +50,7 @@ import { HtmlDocument, HtmlDocumentExtended } from 'src/app/types/document.types
   styleUrl: './compose.component.scss',
 })
 export class ComposeComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
-  readonly IMAGE_REPO: string = environment.endpoints.photography.public;
+  readonly IMAGE_REPO: string = environment.endpoints.cerberus.public;
   readonly HEADING = 'article';
 
   @ViewChild(InfoComponent) infoComponent!: InfoComponent;
@@ -117,9 +117,11 @@ export class ComposeComponent implements OnInit, AfterViewInit, OnChanges, OnDes
             });
           });
         } else if (!this.CurrentDoc && this.CurrentUser) {
-          this.documentService.create(this.blankDocument(this.CurrentUser.ID)).subscribe((document) => {
-            this.CurrentDoc = document;
-          });
+          this.documentService
+            .create(this.blankDocument(this.CurrentUser.ID))
+            .subscribe((document) => {
+              this.CurrentDoc = document;
+            });
         }
       });
   }

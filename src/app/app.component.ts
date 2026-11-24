@@ -8,10 +8,9 @@ import { RouterOutlet } from '@angular/router';
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent implements OnInit {
-  title = 'Crystal Photography';
+  title = 'House of Red Dragon';
 
   constructor() {}
 
-  ngOnInit() {
-  }
+  ngOnInit() {}
 }

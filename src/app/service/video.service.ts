@@ -8,7 +8,7 @@ import { environment } from '../environments/environment';
   providedIn: 'root',
 })
 export class VideoService {
-  readonly CRYSTAL_MEDIA = environment.endpoints.photography.data + '/video';
+  readonly HORD_MEDIA = environment.endpoints.cerberus.data + '/video';
 
   readonly CHUNK_SIZE = 50 * 1024 * 1024;
 
@@ -24,20 +24,16 @@ export class VideoService {
       concatMap((index) => {
         const start = index * this.CHUNK_SIZE;
         const chunk = file.slice(start, start + this.CHUNK_SIZE);
-        return this.http.post<{ filename: string }>(
-          `${this.CRYSTAL_MEDIA}/${folder}/chunk`,
-          chunk,
-          {
-            headers: { 'Content-Type': 'application/octet-stream' },
-            params: { uploadId, index, total, chunkSize: this.CHUNK_SIZE, ext },
-          },
-        );
+        return this.http.post<{ filename: string }>(`${this.HORD_MEDIA}/${folder}/chunk`, chunk, {
+          headers: { 'Content-Type': 'application/octet-stream' },
+          params: { uploadId, index, total, chunkSize: this.CHUNK_SIZE, ext },
+        });
       }),
       last(),
     );
   }
 
   delete(folder: string, filename: string): Observable<any> {
-    return this.http.delete(`${this.CRYSTAL_MEDIA}/${folder}/${filename}`);
+    return this.http.delete(`${this.HORD_MEDIA}/${folder}/${filename}`);
   }
 }

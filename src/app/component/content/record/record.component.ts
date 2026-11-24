@@ -37,7 +37,7 @@ import { HtmlDocument, HtmlDocumentExtended } from 'src/app/types/document.types
   styleUrl: './record.component.scss',
 })
 export class RecordComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
-  readonly IMAGE_REPO: string = environment.endpoints.photography.public;
+  readonly IMAGE_REPO: string = environment.endpoints.cerberus.public;
   readonly HEADING = 'album';
 
   @ViewChild(InfoComponent) infoComponent!: InfoComponent;

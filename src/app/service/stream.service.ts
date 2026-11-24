@@ -8,7 +8,7 @@ import { environment } from '../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class StreamService implements OnDestroy {
-  readonly API = environment.endpoints.photography.baseV1 + '/document';
+  readonly API = environment.endpoints.cerberus.baseV1 + '/document';
 
   private socket?: Socket;
   private device?: mediasoup.Device;
@@ -34,7 +34,7 @@ export class StreamService implements OnDestroy {
   connectSocket(): void {
     if (this.socket?.connected) return;
 
-    this.socket = io(environment.endpoints.photography.signaling, {
+    this.socket = io(environment.endpoints.cerberus.signaling, {
       path: '/socket.io/',
       transports: ['websocket'],
       reconnection: true,

@@ -182,7 +182,7 @@ export enum Pangeneses {
   All = 'All',
   ReDS = 'Red Dragon Society',
   HoRD = 'House of Red Dragon',
-  Crystal = 'Crystal Photography',
+  Crystal = 'House of Red Dragon',
   Pangeneses = 'Pangeneses',
 }
 

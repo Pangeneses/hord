@@ -30,7 +30,7 @@ import { HtmlDocumentExtended } from 'src/app/types/document.types';
   styleUrl: './album.component.scss',
 })
 export class AlbumComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
-  readonly IMAGE_REPO: string = environment.endpoints.photography.public;
+  readonly IMAGE_REPO: string = environment.endpoints.cerberus.public;
 
   @ViewChild('videoPlayer') videoPlayer!: ElementRef<HTMLVideoElement>;
 

@@ -37,7 +37,7 @@ import { HtmlDocument, HtmlDocumentExtended } from 'src/app/types/document.types
   styleUrl: './film.component.scss',
 })
 export class FilmComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
-  readonly IMAGE_REPO: string = environment.endpoints.photography.public;
+  readonly IMAGE_REPO: string = environment.endpoints.cerberus.public;
   readonly HEADING = 'video';
 
   @ViewChild(InfoComponent) infoComponent!: InfoComponent;
@@ -83,9 +83,11 @@ export class FilmComponent implements OnInit, AfterViewInit, OnChanges, OnDestro
             });
           });
         } else if (!this.CurrentDoc && this.CurrentUser) {
-          this.documentService.create(this.blankDocument(this.CurrentUser.ID)).subscribe((document) => {
-            this.CurrentDoc = document;
-          });
+          this.documentService
+            .create(this.blankDocument(this.CurrentUser.ID))
+            .subscribe((document) => {
+              this.CurrentDoc = document;
+            });
         }
       });
   }

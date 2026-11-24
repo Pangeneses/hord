@@ -9,7 +9,7 @@ import { environment } from '../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class ChatService {
-  readonly API = environment.endpoints.photography.baseV1 + '/chat';
+  readonly API = environment.endpoints.cerberus.baseV1 + '/chat';
 
   private subject = new BehaviorSubject<ChatMessage[]>([]);
   readonly messages$ = this.subject.asObservable();

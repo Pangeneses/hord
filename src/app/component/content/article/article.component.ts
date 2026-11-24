@@ -30,7 +30,7 @@ import { RoleEnum, CategoryEnum, AllEnum } from 'src/app/types/enum.types';
   styleUrl: './article.component.scss',
 })
 export class ArticleComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
-  readonly IMAGE_REPO: string = environment.endpoints.photography.public;
+  readonly IMAGE_REPO: string = environment.endpoints.cerberus.public;
 
   RoleEnum = RoleEnum;
 

@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "crystal": {
+    "hord": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -22,7 +22,7 @@
           "builder": "@angular/build:application",
           "options": {
             "serviceWorker": false,
-            "outputPath": "/www/crystal",
+            "outputPath": "/www/hord",
             "browser": "src/main.ts",
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
@@ -82,10 +82,10 @@
           },
           "configurations": {
             "production": {
-              "buildTarget": "crystal:build:production"
+              "buildTarget": "hord:build:production"
             },
             "development": {
-              "buildTarget": "crystal:build:development"
+              "buildTarget": "hord:build:development"
             }
           },
           "defaultConfiguration": "development"

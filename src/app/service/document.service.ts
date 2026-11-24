@@ -9,7 +9,7 @@ import { HtmlDocument, HtmlDocumentExtended, HtmlDocumentsResponse } from '../ty
 
 @Injectable({ providedIn: 'root' })
 export class DocumentService {
-  readonly API = environment.endpoints.photography.baseV1 + '/document';
+  readonly API = environment.endpoints.cerberus.baseV1 + '/document';
 
   constructor(private http: HttpClient) {}
 

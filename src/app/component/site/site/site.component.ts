@@ -53,14 +53,14 @@ type PanelTab = { key: Panel; icon: string; alt: string };
     ListViewComponent,
     BlinkDirective,
     FormsModule,
-    TitleComponent
+    TitleComponent,
   ],
   templateUrl: './site.component.html',
   styleUrl: './site.component.scss',
 })
 export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly AVATAR_REPO = environment.endpoints.authorize.public;
-  readonly IMAGE_REPO = environment.endpoints.photography.public;
+  readonly IMAGE_REPO = environment.endpoints.cerberus.public;
 
   readonly DEFAULT_ARTIST_ID = '6affd06db589634839bcd35b';
 

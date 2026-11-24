@@ -28,7 +28,7 @@ import { HtmlDocumentExtended } from 'src/app/types/document.types';
   styleUrl: './video.component.scss',
 })
 export class VideoComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
-  readonly IMAGE_REPO: string = environment.endpoints.photography.public;
+  readonly IMAGE_REPO: string = environment.endpoints.cerberus.public;
 
   RoleEnum = RoleEnum;
 

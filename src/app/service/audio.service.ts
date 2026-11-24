@@ -8,17 +8,17 @@ import { environment } from '../environments/environment';
   providedIn: 'root',
 })
 export class AudioService {
-  readonly CRYSTAL_MEDIA = environment.endpoints.photography.data + '/audio';
+  readonly HORD_MEDIA = environment.endpoints.cerberus.data + '/audio';
 
   constructor(private http: HttpClient) {}
 
   upload(file: File, folder: string): Observable<{ filename: string }> {
     const formData = new FormData();
     formData.append('file', file);
-    return this.http.post<{ filename: string }>(`${this.CRYSTAL_MEDIA}/${folder}`, formData);
+    return this.http.post<{ filename: string }>(`${this.HORD_MEDIA}/${folder}`, formData);
   }
 
   delete(folder: string, filename: string): Observable<any> {
-    return this.http.delete(`${this.CRYSTAL_MEDIA}/${folder}/${filename}`);
+    return this.http.delete(`${this.HORD_MEDIA}/${folder}/${filename}`);
   }
 }

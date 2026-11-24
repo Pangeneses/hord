@@ -32,7 +32,7 @@ import { HtmlDocumentExtended } from 'src/app/types/document.types';
   styleUrl: './video.component.scss',
 })
 export class VideoComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
-  readonly VIDEO_REPO: string = environment.endpoints.photography.public;
+  readonly VIDEO_REPO: string = environment.endpoints.cerberus.public;
 
   @Output() video = new EventEmitter<void>();
 

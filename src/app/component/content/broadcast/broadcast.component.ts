@@ -39,7 +39,7 @@ import { VideoProps } from 'src/app/types/media.types';
   styleUrl: './broadcast.component.scss',
 })
 export class BroadcastComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
-  readonly IMAGE_REPO: string = environment.endpoints.photography.public;
+  readonly IMAGE_REPO: string = environment.endpoints.cerberus.public;
 
   @ViewChild(InfoComponent) infoComponent!: InfoComponent;
   @ViewChild('localPreview', { static: false }) localPreview!: ElementRef<HTMLVideoElement>;
