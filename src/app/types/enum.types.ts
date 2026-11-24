@@ -175,7 +175,6 @@ export enum ShopEnum {
   Furniture = 'Furniture',
   LiveEvents = 'Live Events',
   Software = 'Software',
-  HoRD = 'House of Red Dragon',
 }
 
 export enum Pangeneses {
