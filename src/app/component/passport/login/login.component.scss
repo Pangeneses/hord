@@ -3,7 +3,7 @@
   inset: 0;
   height: 100%;
   width: 100%;
-  background-color: rgb(202, 207, 121);
+  background-color: rgb(227, 186, 255);
 }
 
 *,
@@ -110,10 +110,10 @@
 }
 
 .login-link {
-    flex: 0 0 8rem;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
+  flex: 0 0 8rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
 }
 
 .login-link-new:hover {
@@ -121,10 +121,10 @@
 }
 
 .login-link-divider {
-    flex: 0 0 1rem;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
+  flex: 0 0 1rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
 }
 
 .login-copyright {
