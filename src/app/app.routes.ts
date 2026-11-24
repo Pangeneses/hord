@@ -17,6 +17,7 @@ import { AlbumComponent } from './component/content/album/album.component';
 import { RecordComponent } from './component/content/record/record.component';
 import { ShopComponent } from './component/content/shop/shop.component';
 import { ListComponent } from './component/content/list/list.component';
+import { SaleComponent } from './component/content/sale/sale.component';
 
 /************ ROUTES **************/
 
@@ -39,6 +40,7 @@ export const routes: Routes = [
       { path: 'record', component: RecordComponent },
       { path: 'shop', component: ShopComponent },
       { path: 'list', component: ListComponent },
+      { path: 'sale', component: SaleComponent },
     ],
   },
   { path: 'site/:docid', component: SiteComponent },

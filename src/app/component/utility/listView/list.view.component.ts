@@ -89,7 +89,10 @@ export class ListViewComponent implements OnChanges {
   /* ===================== NAVIGATION ===================== */
 
   reset(): void {
-    this.nodes = structuredClone(this.originalNodes);
+    const isShop = this.heading === 'shop';
+    this.nodes = structuredClone(this.originalNodes).filter((n) =>
+      isShop ? n.id === CategoryEnum.Shop : n.id !== CategoryEnum.Shop,
+    );
     this.stack = [];
     this.current = this.nodes;
     this.currentLabel = '';
@@ -107,6 +110,10 @@ export class ListViewComponent implements OnChanges {
 
     if (this.stack.length === 1) {
       this.categoryId = node.id;
+      if (node.id === CategoryEnum.All) {
+        this.fetchAndAppend(node);
+        this.stemEnter.emit({ category: node.id, subcategory: 'All' });
+      }
     } else if (this.stack.length === 2) {
       this.subcategoryId = node.id;
       this.fetchAndAppend(node);
@@ -161,7 +168,9 @@ export class ListViewComponent implements OnChanges {
         : this.documentService.fetch(heading, category, node.label, from, to);
 
     docs$.subscribe((docs) => {
-      const sub = this.findSub(this.findStem(categoryId), subcategoryId);
+      const sub = subcategoryId
+        ? this.findSub(this.findStem(categoryId), subcategoryId)
+        : this.findStem(categoryId);
       if (!sub) return;
 
       const existing = new Set(sub.children.map((c) => c.id));
@@ -179,7 +188,11 @@ export class ListViewComponent implements OnChanges {
       );
 
       if (this.categoryId === categoryId && this.subcategoryId === subcategoryId) {
-        this.current = this.findSub(this.findStem(categoryId), subcategoryId)?.children ?? [];
+        this.current =
+          (subcategoryId
+            ? this.findSub(this.findStem(categoryId), subcategoryId)
+            : this.findStem(categoryId)
+          )?.children ?? [];
       }
       this.cdr.detectChanges();
     });

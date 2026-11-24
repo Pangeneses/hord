@@ -1,12 +1,15 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
+import { Subject, takeUntil } from 'rxjs';
+
+import { DocumentService } from 'src/app/service/document.service';
+import { RouterEventService } from 'src/app/service/router.event.service';
 
 import { BlinkDirective } from 'src/app/directive/blink.directive';
 
 import { environment } from 'src/app/environments/environment';
 
-import { UserExtended } from 'src/app/types/user.types';
-import { CategoryEnum, RoleEnum, AllEnum } from 'src/app/types/enum.types';
+import { CategoryEnum, AllEnum } from 'src/app/types/enum.types';
 import { HtmlDocumentExtended } from 'src/app/types/document.types';
 
 type SaleMedia = { kind: 'image' | 'video'; url: string };
@@ -17,13 +20,13 @@ type SaleMedia = { kind: 'image' | 'video'; url: string };
   templateUrl: './sale.component.html',
   styleUrl: './sale.component.scss',
 })
-export class SaleComponent implements OnChanges {
+export class SaleComponent implements OnInit, OnDestroy {
   readonly IMAGE_REPO: string = environment.endpoints.cerberus.public;
+  readonly HEADING = 'shop';
 
-  RoleEnum = RoleEnum;
+  private destroy$ = new Subject<void>();
 
-  @Input() CurrentUser: UserExtended | null = null;
-  @Input() CurrentDoc: HtmlDocumentExtended = {
+  CurrentDoc: HtmlDocumentExtended = {
     DocumentID: '',
     userID: '',
     title: '',
@@ -40,23 +43,36 @@ export class SaleComponent implements OnChanges {
     CreatedDate: '',
   };
 
-  @Output() back = new EventEmitter<void>();
-  @Output() edit = new EventEmitter<void>();
-
   mediaIndex = 0;
   isFullscreen = false;
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['CurrentDoc']) {
-      this.mediaIndex = 0;
-      this.isFullscreen = false;
-    }
+  constructor(
+    private documentService: DocumentService,
+    private routerEventService: RouterEventService,
+    private cdr: ChangeDetectorRef,
+  ) {}
+
+  ngOnInit(): void {
+    this.routerEventService
+      .on(this.HEADING)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(({ event, payload }) => {
+        if (event === 'load' && payload?.docID) this.load(payload.docID);
+      });
   }
 
-  get canEdit(): boolean {
-    return (
-      this.CurrentUser?.Role === RoleEnum.Baphomet && this.CurrentDoc.userID === this.CurrentUser?.ID
-    );
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  load(id: string): void {
+    this.documentService.getByID(id).subscribe((doc) => {
+      this.CurrentDoc = doc;
+      this.mediaIndex = 0;
+      this.isFullscreen = false;
+      this.cdr.detectChanges();
+    });
   }
 
   get media(): SaleMedia[] {
@@ -71,15 +87,10 @@ export class SaleComponent implements OnChanges {
   }
 
   onBack(): void {
-    this.back.emit();
-  }
-
-  onEdit(): void {
-    this.edit.emit();
-  }
-
-  onLink(): void {
-    navigator.clipboard.writeText(`${window.location.origin}/site/${this.CurrentDoc.DocumentID}`);
+    this.routerEventService.emit('site', 'restore', {
+      category: this.CurrentDoc.category,
+      subcategory: this.CurrentDoc.subcategory,
+    });
   }
 
   onPrev(): void {

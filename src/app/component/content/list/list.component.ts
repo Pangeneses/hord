@@ -131,8 +131,11 @@ export class ListComponent implements OnInit, AfterViewInit, OnChanges, OnDestro
       this.resetEditor();
       return;
     }
-    if (this.CurrentDoc?.DocumentID) {
-      this.route.navigate(['/site', this.CurrentDoc.DocumentID]);
+    const docID = this.CurrentDoc?.DocumentID;
+    if (docID) {
+      this.route.navigate(['/site/sale']).then(() => {
+        setTimeout(() => this.routerEventService.emit(this.HEADING, 'load', { docID }), 100);
+      });
     } else {
       this.route.navigate(['/site', this.HEADING]);
     }

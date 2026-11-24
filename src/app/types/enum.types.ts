@@ -175,6 +175,7 @@ export enum ShopEnum {
   Furniture = 'Furniture',
   LiveEvents = 'Live Events',
   Software = 'Software',
+  HoRD = 'House of Red Dragon',
 }
 
 export enum Pangeneses {
@@ -223,7 +224,7 @@ const enumToStems = (enumObj: object, parentId: string): ListViewStem[] =>
   Object.entries(enumObj).map(([k, v]) => ({ id: `${parentId}:${k}`, label: v, children: [] }));
 
 export const categoryTree: ListViewStem[] = [
-  { id: CategoryEnum.All, label: 'All', children: enumToStems(AllEnum, CategoryEnum.All) },
+  { id: CategoryEnum.All, label: 'All', children: [] },
   {
     id: CategoryEnum.Social,
     label: 'Social',
@@ -262,14 +263,16 @@ export const appendLeaf = (
   leaf: ListViewLeaf,
 ): ListViewStem[] =>
   tree.map((stem) =>
-    stem.id === categoryId
-      ? {
-          ...stem,
-          children: stem.children.map((child) =>
-            isStem(child) && child.id === subcategoryId
-              ? { ...child, children: [...child.children, leaf] }
-              : child,
-          ),
-        }
-      : stem,
+    stem.id !== categoryId
+      ? stem
+      : !subcategoryId
+        ? { ...stem, children: [...stem.children, leaf] }
+        : {
+            ...stem,
+            children: stem.children.map((child) =>
+              isStem(child) && child.id === subcategoryId
+                ? { ...child, children: [...child.children, leaf] }
+                : child,
+            ),
+          },
   );

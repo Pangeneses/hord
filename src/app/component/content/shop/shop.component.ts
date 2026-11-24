@@ -9,17 +9,15 @@ import { RouterEventService } from 'src/app/service/router.event.service';
 
 import { BlinkDirective } from 'src/app/directive/blink.directive';
 
-import { SaleComponent } from '../sale/sale.component';
-
 import { environment } from 'src/app/environments/environment';
 
 import { UserExtended } from 'src/app/types/user.types';
-import { CategoryEnum, RoleEnum, AllEnum } from 'src/app/types/enum.types';
+import { CategoryEnum, RoleEnum } from 'src/app/types/enum.types';
 import { HtmlDocumentExtended } from 'src/app/types/document.types';
 
 @Component({
   selector: 'app-component-shop',
-  imports: [CommonModule, BlinkDirective, SaleComponent],
+  imports: [CommonModule, BlinkDirective],
   templateUrl: './shop.component.html',
   styleUrl: './shop.component.scss',
 })
@@ -37,9 +35,6 @@ export class ShopComponent implements OnInit, OnDestroy {
 
   listings: HtmlDocumentExtended[] = [];
 
-  CurrentDoc: HtmlDocumentExtended = this.blankDocument();
-
-  isSale = false;
 
   constructor(
     private userService: UserService,
@@ -60,7 +55,7 @@ export class ShopComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(({ event, payload }) => {
         if (event === 'load' && payload?.docID) {
-          this.load(payload.docID);
+          this.openSale(payload.docID);
         } else if (event === 'browse' && payload?.category) {
           this.browse(payload.category, payload.subcategory ?? '');
         }
@@ -74,27 +69,7 @@ export class ShopComponent implements OnInit, OnDestroy {
 
   /* ===================== DATA ===================== */
 
-  private blankDocument(): HtmlDocumentExtended {
-    return {
-      DocumentID: '',
-      userID: '',
-      title: '',
-      info: '',
-      heading: this.HEADING,
-      category: CategoryEnum.Shop,
-      subcategory: AllEnum.All,
-      html: '',
-      css: '',
-      img: [],
-      audio: [],
-      video: [],
-      draft: true,
-      CreatedDate: '',
-    };
-  }
-
   browse(category: string, subcategory: string): void {
-    this.isSale = false;
     const user = this.CurrentUser;
     const docs$: Observable<HtmlDocumentExtended[]> =
       user?.ID && user.Role === RoleEnum.Baphomet
@@ -107,29 +82,15 @@ export class ShopComponent implements OnInit, OnDestroy {
     });
   }
 
-  load(id: string): void {
-    this.documentService.getByID(id).subscribe((doc) => {
-      this.CurrentDoc = doc;
-      this.isSale = true;
-      this.cdr.detectChanges();
-    });
-  }
-
   /* ===================== NAVIGATION ===================== */
 
   onListing(doc: HtmlDocumentExtended): void {
-    this.routerEventService.emit(this.HEADING, 'load', { docID: doc.DocumentID });
+    this.openSale(doc.DocumentID);
   }
 
-  onBack(): void {
-    this.isSale = false;
-  }
-
-  onEdit(): void {
-    this.router.navigate(['/site/list']).then(() => {
-      setTimeout(() => {
-        this.routerEventService.emit(this.HEADING, 'load', { docID: this.CurrentDoc.DocumentID });
-      }, 100);
+  private openSale(docID: string): void {
+    this.router.navigate(['/site/sale']).then(() => {
+      setTimeout(() => this.routerEventService.emit(this.HEADING, 'load', { docID }), 100);
     });
   }
 

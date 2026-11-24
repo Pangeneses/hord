@@ -35,7 +35,7 @@ import { HtmlDocumentExtended } from 'src/app/types/document.types';
 const SECTIONS = ['article', 'gallery', 'video', 'stream', 'album', 'shop'] as const;
 type Section = (typeof SECTIONS)[number] | '';
 
-const HEADERS = ['compose', 'shoot', 'film', 'broadcast', 'record', 'list'];
+const HEADERS = ['compose', 'shoot', 'film', 'broadcast', 'record', 'list', 'sale'];
 
 type Panel = 'nav' | 'info' | 'bio' | 'artists';
 
@@ -145,6 +145,15 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
         }
       });
 
+    this.routerEventService
+      .on('site')
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(({ event, payload }) => {
+        if (event === 'restore' && payload?.category) {
+          this.restoreTo(this.section || 'shop', payload.category, payload.subcategory ?? '');
+        }
+      });
+
     this.route.params.pipe(takeUntil(this.destroy$)).subscribe((params) => {
       if (!params['docid']) return;
       this.documentService.getByID(params['docid']).subscribe((doc) => {
@@ -218,6 +227,20 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
       setTimeout(() => {
         this.routerEventService.emit(doc.heading, 'load', { docID: doc.DocumentID });
       }, 100);
+    });
+  }
+
+  restoreTo(heading: string, category: string, subcategory: string): void {
+    const categoryStem = this.categoryTree.find((s) => s.id === category);
+    const subcategoryStem = categoryStem?.children.find(
+      (s): s is ListViewStem => isStem(s) && s.label === subcategory,
+    );
+
+    this.router.navigate(['/site', heading]).then(() => {
+      setTimeout(() => {
+        if (categoryStem) this.listComponent?.enter(categoryStem);
+        if (subcategoryStem) this.listComponent?.enter(subcategoryStem);
+      }, 0);
     });
   }
 
