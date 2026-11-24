@@ -54,9 +54,6 @@
           }
         </div>
         <div class="ux-profile">
-          <div class="ux-avatar">
-            <img class="ux-avatar-img" [src]="avatarURL" alt="Avatar" />
-          </div>
           @switch (panel) {
             @case ('nav') {
               <div class="ux-list-view-container">
@@ -72,7 +69,11 @@
             }
             @case ('info') {
               <div class="ux-info">
-                <app-component-title class="ux-info-title" [readonly]="true" [ngModel]="CurrentDocument?.title ?? ''" />
+                <app-component-title
+                  class="ux-info-title"
+                  [readonly]="true"
+                  [ngModel]="CurrentDocument?.title ?? ''"
+                />
                 <div class="ux-info-desc">{{ CurrentDocument?.info }}</div>
                 <div class="ux-info-date">
                   {{ CurrentDocument?.CreatedDate | date: 'MMM d, y h:mm a' }}
@@ -81,6 +82,9 @@
             }
             @case ('bio') {
               <div class="ux-bio">
+                <div class="ux-avatar">
+                  <img class="ux-avatar-img" [src]="avatarURL" alt="Avatar" />
+                </div>
                 <div class="ux-bio-name">{{ Artist.FirstName }} {{ Artist.LastName }}</div>
                 <div class="ux-bio-desc">{{ Artist.UserBio }}</div>
                 <div class="ux-bio-date">{{ Artist.CreatedDate | date: 'MMM d, y' }}</div>
