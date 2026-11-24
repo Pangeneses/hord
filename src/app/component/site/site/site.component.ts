@@ -64,7 +64,7 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
 
   readonly DEFAULT_ARTIST_ID = '6affd06db589634839bcd35b';
 
-  readonly LANDING_DOC_ID = '6b0117e04cfd81c96112740a';
+  readonly LANDING_DOC_ID = '6b05070f8fc7376df8f48591';
 
   readonly navLinks: NavLink[] = [
     { key: 'shop', label: 'Shop', icon: 'shopping-cart.svg', href: 'https://houseofreddragon.com' },
