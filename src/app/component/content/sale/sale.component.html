@@ -1,6 +1,7 @@
 <div class="ux-container">
   <div class="ux-detail">
-    <div class="ux-detail-category">{{ CurrentDoc.category }} / {{ CurrentDoc.subcategory }}</div>
+    <div class="ux-detail-category">{{ CurrentDoc.category }}</div>
+    <div class="ux-detail-category">{{ CurrentDoc.subcategory }}</div>
     <div class="ux-detail-title" [class.ux-detail-draft]="CurrentDoc.draft">{{ CurrentDoc.title }}</div>
     <div class="ux-detail-desc">{{ CurrentDoc.info }}</div>
     <div class="ux-detail-date">{{ CurrentDoc.CreatedDate | date: 'MMM d, y' }}</div>
