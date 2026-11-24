@@ -8,7 +8,7 @@
   padding: 0.15rem;
   gap: 0.15rem;
   border: 1px solid black;
-  background-color: rgb(67, 94, 81);
+  background-color: rgb(94, 67, 92);
 }
 
 *,
@@ -18,13 +18,13 @@
 }
 
 .ux-nav {
-  flex: 0 0 2.0rem;
+  flex: 0 0 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.15rem;
-  background-color: rgb(67, 94, 81);
+  background-color: rgb(94, 67, 92);
 }
 
 .ux-nav-btn {
@@ -33,7 +33,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #c6e0a7;
+  background-color: #e0a7d5;
 }
 
 .ux-nav-img {
@@ -49,6 +49,6 @@
   flex-direction: row;
   justify-self: stretch;
   overflow: auto;
-  scrollbar-color: rgb(67, 94, 81) #c6e0a7;
+  scrollbar-color: rgb(67, 94, 81) rgb(224, 167, 213);
   background-color: whitesmoke;
 }
