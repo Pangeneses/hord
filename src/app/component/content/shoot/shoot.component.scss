@@ -41,7 +41,7 @@
   flex: 0 0 2rem;
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;  
+  gap: 0.1rem;
 }
 
 .ux-nav-tab {
@@ -175,7 +175,7 @@
   flex: 1;
   max-height: 80%;
   display: flex;
-  flex-direction: row;  
+  flex-direction: row;
   background-color: whitesmoke;
 }
 
@@ -185,7 +185,7 @@
 }
 
 .ux-nav-tab:hover {
-  filter: invert(55%) sepia(93%) saturate(1352%) hue-rotate(77deg) brightness(97%) contrast(92%);
+  filter: invert(47%) sepia(18%) saturate(1615%) hue-rotate(254deg) brightness(101%) contrast(91%);
 }
 
 .ux-blink {
@@ -193,6 +193,10 @@
 }
 
 @keyframes ux-blink {
-  0%  { background-color: transparent; }
-  50% { background-color: rgb(156, 218, 226); }
+  0% {
+    background-color: transparent;
+  }
+  50% {
+    background-color: rgb(156, 218, 226);
+  }
 }
