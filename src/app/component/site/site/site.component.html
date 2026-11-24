@@ -1,0 +1,111 @@
+<div class="ux-backdrop" aria-label="User">
+  <img class="ux-backdrop-img" src="{{ IMAGE_REPO }}/Backdrop.webp" alt="Backdrop" />
+</div>
+<div class="ux-container">
+  <div class="ux-banner">
+    <img class="ux-landing-img" src="{{ IMAGE_REPO }}/Landing.webp" alt="Landing" />
+
+    <div class="ux-user">
+      <div class="ux-user-name" (click)="onPassport()">
+        <div class="ux-user-name-txt">{{ usersName }}</div>
+      </div>
+      <div class="ux-user-ico" aria-label="User">
+        <img class="ux-user-ico-img" src="/public/icons/user.svg" alt="User" />
+      </div>
+    </div>
+
+    <img class="ux-banner-img" src="{{ IMAGE_REPO }}/Banner.webp" alt="Banner" />
+
+    @if (!isNavigate) {
+      <div class="ux-navigation-container">
+        @for (link of navLinks; track link.key) {
+          <div class="ux-navigation" (click)="openLink(link)">
+            <div class="ux-navigation-ico" [attr.aria-label]="link.label">
+              <img
+                class="ux-navigation-img"
+                [src]="'/public/icons/' + link.icon"
+                [alt]="link.label"
+              />
+            </div>
+            <div
+              [class.ux-navigation-text]="section !== link.key"
+              [class.ux-navigation-text-selected]="section === link.key"
+            >
+              {{ link.label }}
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="ux-site">
+    @if (!isNavigate) {
+      <div class="ux-navigator">
+        <div class="ux-navigator-card">
+          @for (tab of panelTabs; track tab.key) {
+            <div class="ux-navigator-tab" appBlink (click)="panel = tab.key">
+              <img
+                class="ux-navigator-tab-img"
+                [src]="'/public/icons/' + tab.icon"
+                [alt]="tab.alt"
+              />
+            </div>
+          }
+        </div>
+        <div class="ux-profile">
+          <div class="ux-avatar">
+            <img class="ux-avatar-img" [src]="avatarURL" alt="Avatar" />
+          </div>
+          @switch (panel) {
+            @case ('nav') {
+              <div class="ux-list-view-container">
+                <app-component-list-view
+                  class="ux-list-view"
+                  [nodes]="categoryTree"
+                  [CurrentUser]="CurrentUser"
+                  [FromDate]="m_from"
+                  [ToDate]="m_to"
+                  (nodeClick)="onNodeClick($event)"
+                />
+              </div>
+            }
+            @case ('info') {
+              <div class="ux-info">
+                <app-component-title class="ux-info-title" [readonly]="true" [ngModel]="CurrentDocument?.title ?? ''" />
+                <div class="ux-info-desc">{{ CurrentDocument?.info }}</div>
+                <div class="ux-info-date">
+                  {{ CurrentDocument?.CreatedDate | date: 'MMM d, y h:mm a' }}
+                </div>
+              </div>
+            }
+            @case ('bio') {
+              <div class="ux-bio">
+                <div class="ux-bio-name">{{ Artist.FirstName }} {{ Artist.LastName }}</div>
+                <div class="ux-bio-desc">{{ Artist.UserBio }}</div>
+                <div class="ux-bio-date">{{ Artist.CreatedDate | date: 'MMM d, y' }}</div>
+              </div>
+            }
+            @case ('artists') {
+              <div class="ux-users"></div>
+            }
+          }
+        </div>
+      </div>
+    }
+
+    <div class="ux-router">
+      <router-outlet />
+    </div>
+
+    @if (!isNavigate) {
+      <app-component-calendar class="ux-calendar" (blurDateRange)="onDateRangeUpdate($event)" />
+    }
+  </div>
+
+  <app-component-footer class="ux-footer" />
+
+  @if (isPassport) {
+    <app-component-passport class="ux-options" (notify)="onClosePassport()" />
+  }
+</div>

@@ -1,0 +1,109 @@
+<div class="ux-container">
+  @if (userRole === RoleEnum.Baphomet) {
+    <div class="ux-nav">
+      @if (this.CurrentDoc.video.length > 0 || this.CurrentDoc.html !== '') {
+        @if (this.CurrentDoc) {
+          <div class="ux-nav-btn" (click)="onLink()">
+            <img class="ux-nav-img" src="/public/icons/link.svg" alt="Link" />
+          </div>
+        }
+        @if (this.CurrentDoc.userID === CurrentUser?.ID) {
+          <div class="ux-nav-btn" (click)="onEdit()">
+            <img class="ux-nav-img" src="/public/icons/file-edit.svg" alt="Edit Article" />
+          </div>
+        }
+      }
+      <div class="ux-nav-btn" (click)="onNew()">
+        <img class="ux-nav-img" src="/public/icons/file-plus.svg" alt="New Article" />
+      </div>
+    </div>
+  } @else {
+    <div class="ux-nav">
+      @if (this.CurrentDoc.video.length > 0 || this.CurrentDoc.html !== '') {
+        <div class="ux-nav-btn" (click)="onLink()">
+          <img class="ux-nav-img" src="/public/icons/link.svg" alt="Link" />
+        </div>
+      } @else {
+        <div class="ux-nav-btn">
+          <img class="ux-nav-img" src="/public/icons/eye-off.svg" alt="Link" />
+        </div>
+      }
+    </div>
+  }
+  <div class="ux-content">
+    @if (isFullscreen) {
+      @if (CurrentDoc.video.length === 0 && CurrentDoc.html !== '') {
+        <div class="ux-stream-fullscreen">
+          <video #livePlayer class="ux-stream-img" autoplay playsinline muted></video>
+          <div class="ux-live-badge">🔴 LIVE</div>
+          <div class="ux-stream-fullscreen-ico" (click)="onFullscreen()">
+            <img
+              class="ux-stream-fullscreen-ico-img"
+              src="/public/icons/fullscreen.svg"
+              alt="Fullscreen"
+            />
+          </div>
+        </div>
+        <div class="ux-chat">
+          <div class="ux-chat-card">
+            <div class="ux-chat-messages">
+              <div class="ux-chat-message" *ngFor="let msg of messages">
+                <span class="ux-chat-user">{{ names[msg.UserID] || '...' }} </span>
+                <span class="ux-chat-time">{{ msg.CreatedDate | date: 'HH:mm:ss' }}</span>
+                <span class="ux-chat-user">: </span>
+                <span class="ux-chat-txt">{{ msg.Message }}</span>
+                <div class="ux-chat-time"></div>
+              </div>
+            </div>
+            <div class="ux-chat-input">
+              <textarea
+                class="ux-chat-input-box"
+                type="text"
+                [(ngModel)]="chatInput"
+                placeholder="Message..."
+              ></textarea>
+              <div class="ux-chat-button" (click)="sendMessage()">
+                <img class="ux-chat-img" src="/public/icons/send.svg" alt="start" />
+              </div>
+            </div>
+          </div>
+        </div>
+      } @else if (CurrentDoc.video.length !== 0 && CurrentDoc.html === '') {
+        <div class="ux-stream-fullscreen">
+          <video
+            class="ux-stream-img"
+            [src]="IMAGE_REPO + '/video/' + CurrentDoc.video[0]"
+            controls
+          ></video>
+          <div class="ux-stream-fullscreen-ico" (click)="onFullscreen()">
+            <img
+              class="ux-stream-fullscreen-ico-img"
+              src="/public/icons/fullscreen.svg"
+              alt="Fullscreen"
+            />
+          </div>
+        </div>
+      }
+    } @else {
+      <div class="ux-stream-minscreen">
+        @if (CurrentDoc.video.length === 0 && CurrentDoc.html !== '') {
+          <video #livePlayer class="ux-stream-img" autoplay playsinline muted></video>
+          <div class="ux-live-badge">🔴 LIVE</div>
+        } @else if (CurrentDoc.video.length !== 0 && CurrentDoc.html === '') {
+          <video
+            class="ux-stream-img"
+            [src]="IMAGE_REPO + '/video/' + CurrentDoc.video[0]"
+            controls
+          ></video>
+        }
+        <div class="ux-stream-fullscreen-ico" (click)="onFullscreen()">
+          <img
+            class="ux-stream-fullscreen-ico-img"
+            src="/public/icons/fullscreen.svg"
+            alt="Fullscreen"
+          />
+        </div>
+      </div>
+    }
+  </div>
+</div>

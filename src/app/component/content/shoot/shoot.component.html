@@ -1,0 +1,60 @@
+<div class="ux-container">
+  <app-component-info class="ux-info"></app-component-info>
+  <div class="ux-card">
+    <div class="ux-navigation">
+      <div class="ux-nav-tab">
+        <div class="ux-active"></div>
+        <img class="ux-nav-tab-img" src="/public/icons/drama.svg" alt="Preview" />
+      </div>
+      <div class="ux-nav-tab" appBlink (click)="update(true, true, false, false, false)">
+        <img class="ux-nav-tab-img" src="/public/icons/save.svg" alt="Save" />
+      </div>
+      <div class="ux-nav-tab" appBlink (click)="onDelete()">
+        <img class="ux-nav-tab-img" src="/public/icons/trash-2.svg" alt="Delete" />
+      </div>
+      <div class="ux-nav-tab" (click)="onExit()">
+        <img class="ux-nav-tab-img" src="/public/icons/x.svg" alt="Exit" />
+      </div>
+    </div>
+    <div class="ux-border">
+      <div class="ux-content">
+        @if (imageComponent) {
+          @if (imageComponent.propertiesArray[this.imageComponent.index].url !== '') {
+            <img class="ux-gallery-img" [src]="IMAGE_REPO + '/image/' + current()" />
+          }
+        }
+      </div>
+    </div>
+  </div>
+  <div class="ux-pallet">
+    <app-component-image class="ux-source" />
+  </div>
+  @if (isDelete) {
+    <div class="ux-modal">
+      <div class="ux-modal-card">
+        <div class="ux-modal-txt">Delete?</div>
+        <div class="ux-modal-nav">
+          <div class="ux-modal-btn" (click)="update(false, false, false, false, false)">Abort</div>
+          <div class="ux-modal-btn" (click)="update(false, false, true, true, true)">Delete</div>
+        </div>
+      </div>
+    </div>
+  }
+  @if (isExit) {
+    <div class="ux-modal">
+      <div class="ux-modal-card">
+        <div class="ux-modal-txt">Publish or Save Draft?</div>
+        <div class="ux-modal-nav">
+          <div class="ux-modal-btn" (click)="update(true, false, true, false, true)">PUBLISH</div>
+          <div class="ux-modal-btn" (click)="update(true, true, false, false, true)">DRAFT</div>
+          <div class="ux-modal-ico" (click)="update(false, false, true, true, true)">
+            <img class="ux-modal-ico-img" src="/public/icons/trash-2.svg" alt="Remove" />
+          </div>
+          <div class="ux-modal-ico" (click)="update(false, false, false, false, false)">
+            <img class="ux-modal-ico-img" src="/public/icons/x.svg" alt="Remove" />
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,58 @@
+.ux-container {
+  position: fixed;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+  background-color: transparent;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.ux-card {
+  position: relative;
+  top: 50%;
+  height: 45rem;
+  left: 50%;
+  width: 45rem;
+  transform: translate(-50%, -50%);
+  padding: 0.15rem;
+  display: flex;
+  flex-direction: row;
+  gap: 0.15rem;
+  background-color: #c6e0a7;
+}
+
+.ux-close {
+  flex: 0 0 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(202, 207, 121);
+}
+
+.ux-close img {
+  width: 95%;
+}
+
+.ux-content {
+  flex: 1;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  text-align: justify;
+  overflow-y: scroll;
+  scrollbar-color: #c6e0a7 whitesmoke;
+  background-color: rgb(202, 207, 121);
+}
+
+.ux-text-default {
+  font-size: 1em;
+  line-height: 1.25em;
+}

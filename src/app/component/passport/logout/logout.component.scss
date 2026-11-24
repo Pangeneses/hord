@@ -1,0 +1,16 @@
+.logout-container {
+  position: relative;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  background-color: rgb(202, 207, 121);
+}
+
+.logout {
+  position: absolute;
+  top: 0%;
+  left: 37.5%;
+  width: 25%;
+}

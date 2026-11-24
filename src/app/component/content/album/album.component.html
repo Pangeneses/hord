@@ -1,0 +1,110 @@
+<div class="ux-container">
+  @if (userRole === RoleEnum.Baphomet) {
+    <div class="ux-nav">
+      @if (this.CurrentDoc.video.length > 0 && this.CurrentDoc.video[0] !== '') {
+        <div class="ux-nav-btn" (click)="onLink()">
+          <img class="ux-nav-img" src="/public/icons/link.svg" alt="Link" />
+        </div>
+        @if (this.CurrentDoc.userID === CurrentUser?.ID) {
+          <div class="ux-nav-btn" (click)="onEdit()">
+            <img class="ux-nav-img" src="/public/icons/file-edit.svg" alt="Edit Article" />
+          </div>
+        }
+      }
+      <div class="ux-nav-btn" (click)="onNew()">
+        <img class="ux-nav-img" src="/public/icons/file-plus.svg" alt="New Article" />
+      </div>
+    </div>
+  } @else {
+    <div class="ux-nav">
+      @if (this.CurrentDoc.video.length > 0 && this.CurrentDoc.video[0] !== '') {
+        <div class="ux-nav-btn" (click)="onLink()">
+          <img class="ux-nav-img" src="/public/icons/link.svg" alt="Link" />
+        </div>
+      } @else {
+        <div class="ux-nav-btn">
+          <img class="ux-nav-img" src="/public/icons/eye-off.svg" alt="Link" />
+        </div>
+      }
+    </div>
+  }
+  <div class="ux-content">
+    @if (isFullscreen) {
+      <div class="ux-album-fullscreen">
+        @if (CurrentDoc.video.length > 0) {
+          <video
+            #videoPlayer
+            class="ux-album-img"
+            [src]="IMAGE_REPO + '/video/' + CurrentDoc.video[recordIndex]"
+            controls
+            (ended)="onVideoEnded()"
+          ></video>
+        }
+        <div class="ux-album-indexer">
+          <div class="ux-album-indexer-ico" (click)="onVideoPrev()">
+            <img class="ux-album-indexer-ico-img" src="/public/icons/chevron-left.svg" alt="Prev" />
+          </div>
+          @if (CurrentDoc.video.length !== 0) {
+            <div class="ux-album-indexer-txt">{{ recordIndex + 1 }}</div>
+          } @else {
+            <div class="ux-album-indexer-txt">0</div>
+          }
+          <div class="ux-album-indexer-of">OF</div>
+          <div class="ux-album-indexer-txt">{{ CurrentDoc.video.length }}</div>
+          <div class="ux-album-indexer-ico" (click)="onVideoNext()">
+            <img
+              class="ux-album-indexer-ico-img"
+              src="/public/icons/chevron-right.svg"
+              alt="Next"
+            />
+          </div>
+        </div>
+        <div class="ux-album-fullscreen-ico" (click)="onFullscreen()">
+          <img
+            class="ux-album-fullscreen-ico-img"
+            src="/public/icons/fullscreen.svg"
+            alt="Fullscreen"
+          />
+        </div>
+      </div>
+    } @else {
+      <div class="ux-album-minscreen">
+        @if (CurrentDoc.video.length > 0) {
+          <video
+            #videoPlayer
+            class="ux-album-img"
+            [src]="IMAGE_REPO + '/video/' + CurrentDoc.video[recordIndex]"
+            controls
+            (ended)="onVideoEnded()"
+          ></video>
+        }
+        <div class="ux-album-indexer">
+          <div class="ux-album-indexer-ico" (click)="onVideoPrev()">
+            <img class="ux-album-indexer-ico-img" src="/public/icons/chevron-left.svg" alt="Prev" />
+          </div>
+          @if (CurrentDoc.video.length !== 0) {
+            <div class="ux-album-indexer-txt">{{ recordIndex + 1 }}</div>
+          } @else {
+            <div class="ux-album-indexer-txt">0</div>
+          }
+          <div class="ux-album-indexer-of">OF</div>
+          <div class="ux-album-indexer-txt">{{ CurrentDoc.video.length }}</div>
+          <div class="ux-album-indexer-ico" (click)="onVideoNext()">
+            <img
+              class="ux-album-indexer-ico-img"
+              src="/public/icons/chevron-right.svg"
+              alt="Next"
+            />
+          </div>
+        </div>
+        <div class="ux-album-fullscreen-ico" (click)="onFullscreen()">
+          <img
+            class="ux-album-fullscreen-ico-img"
+            src="/public/icons/fullscreen.svg"
+            alt="Fullscreen"
+          />
+        </div>
+      </div>
+    }
+  </div>
+</div>

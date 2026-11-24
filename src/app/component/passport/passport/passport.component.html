@@ -1,0 +1,49 @@
+<div class="passport-container">
+  <div class="passport-card">
+    <div class="passport-nav">
+      @if (creating) {
+        <div class="passport-nav-tab" appBlink (click)="onCancelNew()">
+          <img class="passport-tab-img" src="/public/icons/x.svg" alt="Cancel" />
+        </div>
+      }
+      @if (passportForm === PassportForm.User) {
+        <div class="passport-nav-tab" appBlink (click)="onSave()">
+          <img class="passport-tab-img" src="/public/icons/save.svg" alt="Save" />
+        </div>
+      }
+      <div class="passport-nav-tab" appBlink (click)="onExit()">
+        <img class="passport-tab-img" src="/public/icons/door-open.svg" alt="Exit" />
+      </div>
+    </div>
+
+    <div class="passport-content">
+      @switch (passportForm) {
+        @case (PassportForm.Contact) {
+          <app-component-contact />
+        }
+        @case (PassportForm.Login) {
+          <app-component-login (newUser)="onNewUser()" />
+        }
+        @case (PassportForm.User) {
+          <app-component-user #formUser [isNew]="creating" />
+        }
+        @case (PassportForm.Logout) {
+          <app-component-logout />
+        }
+      }
+    </div>
+
+    <div class="passport-tabs">
+      @for (tab of visibleTabs; track tab.form) {
+        <div
+          class="passport-tab"
+          [class.passport-tab-active]="passportForm === tab.form"
+          appBlink 
+          (click)="onTab(tab.form)"
+        >
+          <img class="passport-tab-img" [src]="tab.icon" [alt]="tab.alt" />
+        </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,62 @@
+<div class="ux-container">
+  <input
+    type="file"
+    #fileInput
+    accept="audio/*"
+    style="display: none"
+    (change)="onFileSelected($event)"
+  />
+  <div class="ux-audio">
+    @if (audioURL) {
+      <audio class="ux-audio-player" [src]="audioURL" controls></audio>
+    }
+  </div>
+  <div class="ux-add" [class.ux-add-disabled]="propertiesArray[index].url" (click)="onClick()">ADD</div>
+  <div class="ux-prop">
+    <div class="ux-prop-lbl">Type</div>
+    <div class="ux-prop-val">{{ propertiesArray[index].type }}</div>
+  </div>
+  <div class="ux-prop">
+    <div class="ux-prop-lbl">Size</div>
+    <div class="ux-prop-val">{{ (propertiesArray[index].size / 1024).toFixed(1) }}KB</div>
+  </div>
+  <div class="ux-prop">
+    <div class="ux-prop-lbl">Length</div>
+    <div class="ux-prop-val">{{ propertiesArray[index].length }}</div>
+  </div>
+
+  <div class="ux-copy-url" appBlink (click)="onCopyURL()">COPY URL</div>
+  <div class="ux-indexer">
+    <div class="ux-indexer-ico" appBlink (click)="onIndexUp()">
+      <img class="ux-indexer-ico-img" src="/public/icons/chevrons-left.svg" alt="Move Up" />
+    </div>
+    <div class="ux-indexer-ico" appBlink (click)="onPrev()">
+      <img class="ux-indexer-ico-img" src="/public/icons/chevron-left.svg" alt="Index Up" />
+    </div>
+    <div class="ux-indexer-ico" appBlink (click)="onNew()">
+      <img class="ux-indexer-ico-img" src="/public/icons/file-plus.svg" alt="Add" />
+    </div>
+    <div class="ux-indexer-txt">{{ index + 1 }}</div>
+    <div class="ux-indexer-of">OF</div>
+    <div class="ux-indexer-txt">{{ propertiesArray.length }}</div>
+    <div class="ux-indexer-ico" appBlink (click)="onRemove()">
+      <img class="ux-indexer-ico-img" src="/public/icons/trash-2.svg" alt="Remove" />
+    </div>
+    <div class="ux-indexer-ico" appBlink (click)="onNext()">
+      <img class="ux-indexer-ico-img" src="/public/icons/chevron-right.svg" alt="Index Down" />
+    </div>
+    <div class="ux-indexer-ico" appBlink (click)="onIndexDown()">
+      <img class="ux-indexer-ico-img" src="/public/icons/chevrons-right.svg" alt="Move Down" />
+    </div>
+  </div>
+</div>
+
+@if (isUploading) {
+  <div class="ux-upload-overlay">
+    <img
+      class="ux-upload-spinner"
+      src="https://crystalphotography.ca/public/Loader.svg"
+      alt="Uploading"
+    />
+  </div>
+}

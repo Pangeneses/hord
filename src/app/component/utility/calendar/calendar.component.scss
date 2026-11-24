@@ -1,0 +1,221 @@
+.ux-container {
+  position: relative;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.ux-card {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  padding: 0.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.ux-header {
+  flex: 0 0 3.5rem;
+}
+
+.ux-header p {
+  font-size: 1.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ux-from-to {
+  flex: 0 0 3.5rem;
+  display: flex;
+  flex-direction: row;
+}
+
+.ux-year-month {
+  flex: 0 0 2.5rem;
+  display: flex;
+  flex-direction: row;
+}
+
+.ux-from,
+.ux-to {
+  flex: 1 1 50%;
+  padding: 0.15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1em;
+  border-bottom: 1px solid black;
+}
+
+.ux-month,
+.ux-year {
+  flex: 1 1 50%;
+  padding: 0.15rem;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  font-size: 1em;
+  outline: none;
+  border: none;
+  background-color: transparent;
+}
+
+.ux-from.selected-edge,
+.ux-to.selected-edge {
+  border-bottom: 0.2rem solid #ba1f11e2;
+}
+
+.ux-from.unselected-edge,
+.ux-to.unselected-edge {
+  border-bottom: 0.1rem solid #bf6159e2;
+}
+
+.ux-days {
+  flex: 0 0 2.5rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.ux-day {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ux-grid {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.ux-cell {
+  flex: 1;
+  position: relative;
+  border: 1px solid black;
+}
+
+.ux-cell > p {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  padding: 0.35rem;
+}
+
+.ux-off-month {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  opacity: 20%;
+}
+
+.ux-range {
+  position: absolute;
+  top: 30%;
+  height: 40%;
+  left: 30%;
+  width: 40%;
+  background-color: #c05796;
+  opacity: 100%;
+}
+
+.ux-range-ends {
+  position: absolute;
+  top: 30%;
+  height: 40%;
+  left: 30%;
+  width: 40%;
+  background-color: #c05796;
+  opacity: 100%;
+  border-radius: 50%;
+}
+
+.ux-simple {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.ux-preset-option {
+  flex: 0 0 2.5rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ux-radio-btn {
+  flex: 0 0 1rem;
+}
+
+.ux-radio-txt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+}
+
+.ux-selected-range-lbl {
+  flex: 0 0 2.5rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding-left: 2rem;
+}
+
+.ux-selected-range-dates {
+  flex: 0 0 2.5rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+  padding-left: 2rem;
+}
+
+.ux-selected-txt {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.ux-selected-ico-img {
+  flex: 1;
+  max-height: 0.5rem;
+  max-width: 0.5rem;
+}
+
+.ux-mode {
+  flex: 0 0 2.5rem;
+  display: flex;
+  flex-direction: row;
+  gap: 0.15rem;
+}
+
+.ux-mode-btn {
+  flex: 1;
+  font-size: 1.2em;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}

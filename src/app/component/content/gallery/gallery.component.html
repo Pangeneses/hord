@@ -1,0 +1,114 @@
+<div class="ux-container">
+  @if (userRole === RoleEnum.Baphomet) {
+    <div class="ux-nav">
+      @if (this.CurrentDoc.img.length > 0 && this.CurrentDoc.img[0] !== '') {
+        @if (this.CurrentDoc) {
+          <div class="ux-nav-btn" (click)="onLink()">
+            <img class="ux-nav-img" src="/public/icons/link.svg" alt="Link" />
+          </div>
+        }
+        @if (this.CurrentDoc.userID === CurrentUser?.ID) {
+          <div class="ux-nav-btn" (click)="onEdit()">
+            <img class="ux-nav-img" src="/public/icons/file-edit.svg" alt="Edit Article" />
+          </div>
+        }
+      }
+      <div class="ux-nav-btn" (click)="onNew()">
+        <img class="ux-nav-img" src="/public/icons/file-plus.svg" alt="New Article" />
+      </div>
+    </div>
+  } @else {
+    <div class="ux-nav">
+      @if (this.CurrentDoc.img.length > 0 && this.CurrentDoc.img[0] !== '') {
+        <div class="ux-nav-btn" (click)="onLink()">
+          <img class="ux-nav-img" src="/public/icons/link.svg" alt="Link" />
+        </div>
+      } @else {
+        <div class="ux-nav-btn">
+          <img class="ux-nav-img" src="/public/icons/eye-off.svg" alt="Link" />
+        </div>
+      }
+    </div>
+  }
+  <div class="ux-content">
+    @if (isFullscreen) {
+      <div class="ux-gallery-fullscreen">
+        @if (CurrentDoc.img.length > 0) {
+          <img
+            class="ux-gallery-img"
+            [src]="IMAGE_REPO + '/image/' + this.CurrentDoc.img[shootIndex]"
+          />
+        }
+        <div class="ux-gallery-indexer">
+          <div class="ux-gallery-indexer-ico" (click)="onGalleryPrev()">
+            <img
+              class="ux-gallery-indexer-ico-img"
+              src="/public/icons/chevron-left.svg"
+              alt="Index Gallery Prev"
+            />
+          </div>
+          @if (CurrentDoc.img.length !== 0) {
+            <div class="ux-gallery-indexer-txt">{{ shootIndex + 1 }}</div>
+          } @else {
+            <div class="ux-gallery-indexer-txt">0</div>
+          }
+          <div class="ux-gallery-indexer-of">OF</div>
+          <div class="ux-gallery-indexer-txt">{{ CurrentDoc.img.length }}</div>
+          <div class="ux-gallery-indexer-ico" (click)="onGalleryNext()">
+            <img
+              class="ux-gallery-indexer-ico-img"
+              src="/public/icons/chevron-right.svg"
+              alt="Index Gallery Next"
+            />
+          </div>
+        </div>
+        <div class="ux-gallery-fullscreen-ico" (click)="onFullscreen()">
+          <img
+            class="ux-gallery-fullscreen-ico-img"
+            src="/public/icons/fullscreen.svg"
+            alt="Fullscreen"
+          />
+        </div>
+      </div>
+    } @else {
+      <div class="ux-gallery-minscreen">
+        @if (CurrentDoc.img.length > 0) {
+          <img
+            class="ux-gallery-img"
+            [src]="IMAGE_REPO + '/image/' + this.CurrentDoc.img[shootIndex]"
+          />
+        }
+        <div class="ux-gallery-indexer">
+          <div class="ux-gallery-indexer-ico" (click)="onGalleryPrev()">
+            <img
+              class="ux-gallery-indexer-ico-img"
+              src="/public/icons/chevron-left.svg"
+              alt="Index Gallery Prev"
+            />
+          </div>
+          @if (CurrentDoc.img.length !== 0) {
+            <div class="ux-gallery-indexer-txt">{{ shootIndex + 1 }}</div>
+          } @else {
+            <div class="ux-gallery-indexer-txt">0</div>
+          }
+          <div class="ux-gallery-indexer-of">OF</div>
+          <div class="ux-gallery-indexer-txt">{{ CurrentDoc.img.length }}</div>
+          <div class="ux-gallery-indexer-ico" (click)="onGalleryNext()">
+            <img
+              class="ux-gallery-indexer-ico-img"
+              src="/public/icons/chevron-right.svg"
+              alt="Index Gallery Next"
+            />
+          </div>
+        </div>
+        <div class="ux-gallery-fullscreen-ico" (click)="onFullscreen()">
+          <img
+            class="ux-gallery-fullscreen-ico-img"
+            src="/public/icons/fullscreen.svg"
+            alt="Fullscreen"
+          />
+        </div>
+      </div>
+    }
+  </div>
+</div>

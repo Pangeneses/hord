@@ -1,0 +1,207 @@
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  OnChanges,
+  SimpleChanges,
+  ChangeDetectorRef,
+} from '@angular/core';
+import { Router } from '@angular/router';
+import { Observable } from 'rxjs';
+
+import {
+  ListViewNode,
+  ListViewStem,
+  ListViewLeaf,
+  isStem,
+  appendLeaf,
+  CategoryEnum,
+  RoleEnum,
+} from 'src/app/types/enum.types';
+import { DocumentService } from 'src/app/service/document.service';
+import { UserExtended } from 'src/app/types/user.types';
+import { HtmlDocumentExtended } from 'src/app/types/document.types';
+
+export type ListViewSelection = { id: string; lbl: string };
+
+const HEADINGS = ['article', 'gallery', 'video', 'stream', 'album'] as const;
+
+@Component({
+  selector: 'app-component-list-view',
+  templateUrl: './list.view.component.html',
+  styleUrl: './list.view.component.scss',
+})
+export class ListViewComponent implements OnChanges {
+  @Input() CurrentUser: UserExtended | null = null;
+  @Input() FromDate: Date = new Date();
+  @Input() ToDate: Date = new Date();
+
+  @Input() nodes: ListViewNode[] = [];
+  @Input() collapsedIco: string = '';
+  @Input() expandedIco: string = '';
+
+  @Output() nodeClick = new EventEmitter<ListViewSelection>();
+
+  private originalNodes: ListViewNode[] = [];
+
+  private stack: { label: string; nodes: ListViewNode[] }[] = [];
+  private categoryId = '';
+  private subcategoryId = '';
+
+  selectedId = '';
+
+  current: ListViewNode[] = [];
+  currentLabel: string = '';
+  canGoUp = false;
+
+  constructor(
+    private router: Router,
+    private documentService: DocumentService,
+    private cdr: ChangeDetectorRef,
+  ) {}
+
+  /* ===================== LIFECYCLE ===================== */
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['nodes']?.currentValue) {
+      this.originalNodes = structuredClone(changes['nodes'].currentValue);
+    }
+
+    const rangeChanged =
+      (!!changes['FromDate'] && !changes['FromDate'].firstChange) ||
+      (!!changes['ToDate'] && !changes['ToDate'].firstChange);
+
+    const categoryId = this.categoryId;
+    const subcategoryId = this.subcategoryId;
+    const selectedId = this.selectedId;
+
+    this.reset();
+
+    if (rangeChanged && categoryId) {
+      this.restore(categoryId, subcategoryId);
+      this.selectedId = selectedId;
+    }
+  }
+
+  /* ===================== NAVIGATION ===================== */
+
+  reset(): void {
+    this.nodes = structuredClone(this.originalNodes);
+    this.stack = [];
+    this.current = this.nodes;
+    this.currentLabel = '';
+    this.canGoUp = false;
+    this.categoryId = '';
+    this.subcategoryId = '';
+    this.selectedId = '';
+  }
+
+  enter(node: ListViewStem): void {
+    this.stack.push({ label: this.currentLabel, nodes: this.current });
+    this.current = node.children;
+    this.currentLabel = node.label;
+    this.canGoUp = true;
+
+    if (this.stack.length === 1) {
+      this.categoryId = node.id;
+    } else if (this.stack.length === 2) {
+      this.subcategoryId = node.id;
+      this.fetchAndAppend(node);
+    }
+  }
+
+  up(): void {
+    const parent = this.stack.pop();
+    if (!parent) return;
+    this.current = parent.nodes;
+    this.currentLabel = parent.label;
+    this.canGoUp = this.stack.length > 0;
+    if (this.stack.length < 2) this.subcategoryId = '';
+    if (this.stack.length < 1) this.categoryId = '';
+  }
+
+  select(id: string, lbl: string): void {
+    this.selectedId = id;
+    this.nodeClick.emit({ id, lbl });
+  }
+
+  private restore(categoryId: string, subcategoryId: string): void {
+    const stem = this.findStem(categoryId);
+    if (!stem) return;
+    this.enter(stem);
+
+    const sub = this.findSub(stem, subcategoryId);
+    if (sub) this.enter(sub);
+  }
+
+  /* ===================== FETCH ===================== */
+
+  private fetchAndAppend(node: ListViewStem): void {
+    const user = this.CurrentUser;
+    if (!user?.ID) return;
+
+    const categoryId = this.categoryId;
+    const subcategoryId = this.subcategoryId;
+    const category = categoryId as CategoryEnum;
+    const from = this.FromDate.toISOString();
+    const to = this.ToDate.toISOString();
+    const heading = this.heading;
+    if (!heading) {
+      console.error('List view: no content heading in route', this.router.url);
+      return;
+    }
+
+    const docs$: Observable<HtmlDocumentExtended[]> =
+      user.Role === RoleEnum.Baphomet
+        ? this.documentService.drafts(user.ID, heading, category, node.label, from, to)
+        : this.documentService.fetch(heading, category, node.label, from, to);
+
+    docs$.subscribe((docs) => {
+      const sub = this.findSub(this.findStem(categoryId), subcategoryId);
+      if (!sub) return;
+
+      const existing = new Set(sub.children.map((c) => c.id));
+      const leaves: ListViewLeaf[] = docs
+        .filter((doc) => !existing.has(doc.DocumentID))
+        .map((doc) => ({
+          id: doc.DocumentID,
+          label: doc.title || doc.info || doc.DocumentID,
+          draft: doc.draft,
+        }));
+
+      this.nodes = leaves.reduce(
+        (tree, leaf) => appendLeaf(tree, categoryId, subcategoryId, leaf),
+        this.nodes as ListViewStem[],
+      );
+
+      if (this.categoryId === categoryId && this.subcategoryId === subcategoryId) {
+        this.current = this.findSub(this.findStem(categoryId), subcategoryId)?.children ?? [];
+      }
+      this.cdr.detectChanges();
+    });
+  }
+
+  /* ===================== HELPERS ===================== */
+
+  private get heading(): string {
+    const segments = this.router.url.split(/[/?#]/);
+    return HEADINGS.find((h) => segments.includes(h)) ?? '';
+  }
+
+  private findStem(id: string): ListViewStem | undefined {
+    return this.nodes.find((n): n is ListViewStem => isStem(n) && n.id === id);
+  }
+
+  private findSub(stem: ListViewStem | undefined, id: string): ListViewStem | undefined {
+    return stem?.children.find((n): n is ListViewStem => isStem(n) && n.id === id);
+  }
+
+  get stems(): ListViewStem[] {
+    return this.current.filter(isStem);
+  }
+
+  get leaves(): ListViewLeaf[] {
+    return this.current.filter((n): n is ListViewLeaf => !isStem(n));
+  }
+}

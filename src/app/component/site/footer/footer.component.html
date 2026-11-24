@@ -1,0 +1,21 @@
+<div class="ux-container">
+  <div class="ux-card">
+    @for (link of links; track link.key) {
+      <div class="ux-cell" (click)="open(link.key)">
+        <div class="ux-text">{{ link.label }}</div>
+      </div>
+      <div class="ux-spacer"></div>
+    }
+    <div class="ux-cell">
+      <div class="ux-text-copyright">©{{ year }} All Rights Reserved</div>
+    </div>
+    <div class="ux-spacer"></div>
+  </div>
+
+  @switch (active) {
+    @case ('about')   { <app-component-about (notify)="close()" /> }
+    @case ('tos')     { <app-component-tos (notify)="close()" /> }
+    @case ('privacy') { <app-component-privacy (notify)="close()" /> }
+    @case ('legal')   { <app-component-legal (notify)="close()" /> }
+  }
+</div>

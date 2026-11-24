@@ -1,0 +1,111 @@
+.passport-container {
+  position: fixed;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.passport-card {
+  position: relative;
+  top: 50%;
+  height: 36rem;
+  left: 50%;
+  width: 36rem;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: row;
+}
+
+.passport-nav {
+  flex: 0 0 2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.passport-nav-tab {
+  flex: 0 0 3rem;
+  width: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: whitesmoke;
+  border: 0.15em solid rgb(67, 94, 81);
+  border-radius: 1em 0 0 1rem;
+}
+
+.passport-content {
+  flex: 0 0 36rem;
+  height: 100%;
+  display: block;
+  padding: 0.25rem;
+  background-color: rgb(67, 94, 81);
+}
+
+.passport-tabs {
+  flex: 0 0 2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.passport-tab {
+  flex: 0 0 3rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.15rem;
+  background-color: whitesmoke;
+  border: 0.15em solid rgb(67, 94, 81);
+  border-radius: 0 1rem 1rem 0;
+}
+
+.passport-close {
+  position: absolute;
+  bottom: 0.15rem;
+  height: 3rem;
+  width: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.15rem;
+  background-color: whitesmoke;
+  border: 0.15em solid rgb(67, 94, 81);
+  border-radius: 0 1rem 1rem 0;
+}
+
+.passport-tab-img {
+  flex: 1;
+  max-width: 75%;
+}
+
+.passport-tab,
+.passport-nav-tab {
+  cursor: pointer;
+  user-select: none;
+}
+
+.passport-tab:hover,
+.passport-nav-tab:hover {
+  filter: invert(55%) sepia(93%) saturate(1352%) hue-rotate(77deg) brightness(97%) contrast(92%);
+}
+
+.ux-blink {
+  animation: ux-blink 0.15s step-end 2;
+}
+
+@keyframes ux-blink {
+  0%  { background-color: transparent; }
+  50% { background-color: rgb(156, 218, 226); }
+}

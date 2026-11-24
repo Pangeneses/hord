@@ -1,0 +1,15 @@
+<div class="timeslider-container">
+  <span class="timeslider-current">{{ currentFormatted }}</span>
+
+  <div class="timeslider-track" #track (click)="onTrackClick($event)">
+    <div class="timeslider-fill" [style.width.%]="progress"></div>
+    <div
+      class="timeslider-thumb"
+      [style.left.%]="progress"
+      (mousedown)="onMouseDown($event)"
+      (touchstart)="onTouchStart($event)"
+    ></div>
+  </div>
+
+  <span class="timeslider-duration">{{ durationFormatted }}</span>
+</div>

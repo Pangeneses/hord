@@ -1,0 +1,203 @@
+<div class="ux-container">
+  <div class="ux-card">
+    <div class="ux-header">
+      <p>CALENDAR</p>
+    </div>
+
+    @if (!isSimple) {
+      <!-- ===================== EDGE SELECT ===================== -->
+
+      <div class="ux-from-to">
+        <div
+          class="ux-from"
+          [class.selected-edge]="selectedEdge === 'left'"
+          (click)="selectedEdge = 'left'"
+        >
+          <div>{{ anchorLeft | date: 'MMMM d; yyyy' }}</div>
+          <div>{{ anchorLeft | date: 'EEEE' }}</div>
+        </div>
+
+        <div
+          class="ux-to"
+          [class.selected-edge]="selectedEdge === 'right'"
+          (click)="selectedEdge = 'right'"
+        >
+          <div>{{ anchorRight | date: 'MMMM d; yyyy' }}</div>
+          <div>{{ anchorRight | date: 'EEEE' }}</div>
+        </div>
+      </div>
+
+      <!-- ===================== MONTH / YEAR ===================== -->
+
+      <div class="ux-year-month">
+        <select
+          class="ux-month"
+          [(ngModel)]="selectedMonth"
+          (ngModelChange)="generateCalendar()"
+        >
+          @for (month of monthOptions; track month.value) {
+            <option [ngValue]="month.value">{{ month.label }}</option>
+          }
+        </select>
+
+        <select
+          class="ux-year"
+          [(ngModel)]="selectedYear"
+          (ngModelChange)="generateCalendar()"
+        >
+          @for (year of yearOptions; track year) {
+            <option [ngValue]="year">{{ year }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="ux-days">
+        @for (day of weekDays; track day) {
+          <div class="ux-day">{{ day }}</div>
+        }
+      </div>
+
+      <!-- ===================== GRID ===================== -->
+
+      <div class="ux-grid">
+        @for (date of calendarDays; track date.getTime()) {
+          <div class="ux-cell" (click)="onCalendarCellClick(date)">
+            @if (date.getMonth() !== selectedMonth) {
+              <div class="ux-off-month"></div>
+            }
+
+            @if (
+              stripTime(date) === stripTime(renderStart) || stripTime(date) === stripTime(renderEnd)
+            ) {
+              <div class="ux-range-ends"></div>
+            }
+
+            @if (
+              stripTime(date) > stripTime(renderStart) && stripTime(date) < stripTime(renderEnd)
+            ) {
+              <div class="ux-range"></div>
+            }
+
+            <p>{{ date.getDate() }}</p>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="ux-simple">
+        <label class="ux-preset-option">
+          <input
+            class="ux-radio-btn"
+            type="radio"
+            name="dateRange"
+            value="today"
+            [(ngModel)]="selectedPreset"
+            (change)="onPresetChange()"
+          />
+          <div class="ux-radio-txt">Today</div>
+        </label>
+
+        <label class="ux-preset-option">
+          <input
+            class="ux-radio-btn"
+            type="radio"
+            name="dateRange"
+            value="yesterday"
+            [(ngModel)]="selectedPreset"
+            (change)="onPresetChange()"
+          />
+          <div class="ux-radio-txt">Yesterday</div>
+        </label>
+
+        <label class="ux-preset-option">
+          <input
+            class="ux-radio-btn"
+            type="radio"
+            name="dateRange"
+            value="pastWeek"
+            [(ngModel)]="selectedPreset"
+            (change)="onPresetChange()"
+          />
+          <div class="ux-radio-txt">Last 7 Days</div>
+        </label>
+
+        <label class="ux-preset-option">
+          <input
+            class="ux-radio-btn"
+            type="radio"
+            name="dateRange"
+            value="previousWeek"
+            [(ngModel)]="selectedPreset"
+            (change)="onPresetChange()"
+          />
+          <div class="ux-radio-txt">Previous 7 Days</div>
+        </label>
+
+        <label class="ux-preset-option">
+          <input
+            class="ux-radio-btn"
+            type="radio"
+            name="dateRange"
+            value="pastMonth"
+            [(ngModel)]="selectedPreset"
+            (change)="onPresetChange()"
+          />
+          <div class="ux-radio-txt">Last 30 Days</div>
+        </label>
+
+        <label class="ux-preset-option">
+          <input
+            class="ux-radio-btn"
+            type="radio"
+            name="dateRange"
+            value="previousMonth"
+            [(ngModel)]="selectedPreset"
+            (change)="onPresetChange()"
+          />
+          <div class="ux-radio-txt">Previous 30 Days</div>
+        </label>
+
+        <label class="ux-preset-option">
+          <input
+            class="ux-radio-btn"
+            type="radio"
+            name="dateRange"
+            value="pastYear"
+            [(ngModel)]="selectedPreset"
+            (change)="onPresetChange()"
+          />
+          <div class="ux-radio-txt">This Year</div>
+        </label>
+
+        <label class="ux-preset-option">
+          <input
+            class="ux-radio-btn"
+            type="radio"
+            name="dateRange"
+            value="allTime"
+            [(ngModel)]="selectedPreset"
+            (change)="onPresetChange()"
+          />
+          <div class="ux-radio-txt">All Time</div>
+        </label>
+
+        <div class="ux-selected-range-lbl">Selected Range:</div>
+
+        <div class="ux-selected-range-dates">
+          <div class="ux-selected-txt">{{ renderStart | date: 'MMM d, yyyy' }}</div>
+          <div class="ux-selected-txt">
+            <img class="ux-selected-ico-img" src="/public/icons/arrow-right.svg" alt="Save" />
+          </div>
+          <div class="ux-selected-txt">{{ renderEnd | date: 'MMM d, yyyy' }}</div>
+        </div>
+      </div>
+    }
+
+    <div class="ux-mode">
+      @if (!isSimple) {
+        <div class="ux-mode-btn" (click)="onSimple()">SIMPLE</div>
+      } @else {
+        <div class="ux-mode-btn" (click)="onAdvanced()">ADVANCED</div>
+      }
+    </div>
+  </div>
+</div>

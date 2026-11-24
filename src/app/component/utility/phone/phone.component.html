@@ -1,0 +1,31 @@
+<div class="phone-container">
+  <div class="phone-flag" [innerHTML]="flagEmoji"></div>
+  <div class="phone-code">{{ dialCode }}</div>
+  <img class="phone-down" src="/public/icons/chevron-up.svg" (click)="selectACountry()" />
+
+  <input
+    class="phone-input"
+    #phoneInput
+    type="tel"
+    [placeholder]="placeholder"
+    (input)="onInput($event)"
+    (blur)="onTouched()"
+    [disabled]="disabled"
+  />
+
+  <div class="phone-ico">
+    <img src="/public/icons/phone.svg" />
+  </div>
+
+  @if (selectCountry) {
+    <div class="phone-selection-card">
+      @for (region of regions; track region.code) {
+        <div class="phone-region" (click)="onSelectCountry(region.code)">
+          <div class="phone-region-flag" [innerHTML]="region.flag"></div>
+          <div class="phone-region-dial">{{ region.dialCode }}</div>
+          <div class="phone-region-name">{{ region.name }}</div>
+        </div>
+      }
+    </div>
+  }
+</div>

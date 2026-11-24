@@ -1,0 +1,143 @@
+.login-card {
+  position: relative;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  background-color: rgb(202, 207, 121);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.login-username {
+  position: absolute;
+  font-size: 1rem;
+  top: 7rem;
+  height: 2rem;
+  left: 50%;
+  transform: translate(-50%);
+  width: 21rem;
+  padding-left: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  background-color: rgb(222, 222, 222);
+}
+
+.login-username::placeholder {
+  font-size: 1rem;
+  padding-left: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+}
+
+.login-password {
+  position: absolute;
+  font-size: 1rem;
+  top: 10rem;
+  height: 2rem;
+  left: 50%;
+  transform: translate(-50%);
+  width: 21rem;
+  padding-left: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  background-color: rgb(222, 222, 222);
+}
+
+.login-password::placeholder {
+  font-size: 1rem;
+  padding-left: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+}
+
+.login-invalid {
+  position: absolute;
+  top: 40%;
+  height: 2rem;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.login-invalid-img {
+  flex: 0 0 3rem;
+  max-width: 100%;
+}
+
+.login-invalid p {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: black;
+}
+
+.login {
+  position: absolute;
+  top: 18rem;
+  height: 2rem;
+  left: 50%;
+  width: 21rem;
+  transform: translate(-50%);
+  background-color: rgb(222, 222, 222);
+}
+
+.login-links {
+  position: absolute;
+  top: 60%;
+  height: 2rem;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+  color: black;
+}
+
+.login-link {
+    flex: 0 0 8rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.login-link-new:hover {
+  text-decoration: underline;
+}
+
+.login-link-divider {
+    flex: 0 0 1rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.login-copyright {
+  position: absolute;
+  top: 70%;
+  height: 2rem;
+  left: 50%;
+  width: 60%;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.login-copyright p {
+  font-size: 1rem;
+  color: black;
+}

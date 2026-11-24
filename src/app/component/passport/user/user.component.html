@@ -1,0 +1,147 @@
+<div class="ux-container">
+  <div class="ux-form" (focusout)="onBlur($event)">
+    <div class="ux-cover">
+      <div class="ux-avatar" (click)="onFileSelectTriggered()">
+        <img class="ux-avatar-img" [src]="avatarURL" />
+      </div>
+      <input
+        type="file"
+        #fileInput
+        (change)="onFileSelected($event)"
+        accept=".jpg,.jpeg,.png,.webp"
+        style="display: none"
+      />
+      <textarea
+        id="UserBio"
+        class="ux-bio"
+        autocomplete="off"
+        [placeholder]="userBioPlaceholder"
+        [(ngModel)]="UserBio"
+      ></textarea>
+    </div>
+
+    <input
+      id="Username"
+      class="ux-line"
+      type="text"
+      autocomplete="off"
+      [placeholder]="usernamePlaceholder"
+      [(ngModel)]="Username"
+    />
+
+    <div class="ux-columns">
+      <input
+        id="FirstName"
+        class="ux-column"
+        type="text"
+        autocomplete="off"
+        [placeholder]="firstNamePlaceholder"
+        [(ngModel)]="FirstName"
+      />
+      <input
+        id="LastName"
+        class="ux-column"
+        type="text"
+        autocomplete="off"
+        [placeholder]="lastNamePlaceholder"
+        [(ngModel)]="LastName"
+      />
+    </div>
+
+    <input
+      id="AddressOne"
+      class="ux-line"
+      type="text"
+      autocomplete="off"
+      [placeholder]="addressOnePlaceholder"
+      [(ngModel)]="AddressOne"
+    />
+
+    <input
+      id="AddressTwo"
+      class="ux-line"
+      type="text"
+      autocomplete="off"
+      [placeholder]="addressTwoPlaceholder"
+      [(ngModel)]="AddressTwo"
+    />
+
+    <div class="ux-columns">
+      <input
+        id="City"
+        class="ux-column"
+        type="text"
+        autocomplete="off"
+        [placeholder]="cityPlaceholder"
+        [(ngModel)]="City"
+      />
+      <input
+        id="Region"
+        class="ux-column"
+        type="text"
+        autocomplete="off"
+        [placeholder]="regionPlaceholder"
+        [(ngModel)]="Region"
+      />
+      <input
+        id="Post"
+        class="ux-post"
+        type="text"
+        autocomplete="off"
+        [placeholder]="postPlaceholder"
+        [(ngModel)]="Post"
+      />
+    </div>
+
+    <input
+      id="Country"
+      class="ux-line"
+      type="text"
+      autocomplete="off"
+      [placeholder]="countryPlaceholder"
+      [(ngModel)]="Country"
+    />
+
+    <input
+      id="EMail"
+      class="ux-line"
+      type="email"
+      autocomplete="off"
+      [placeholder]="emailPlaceholder"
+      [(ngModel)]="EMail"
+    />
+
+    <div class="ux-columns">
+      <app-component-phone class="ux-column" [(ngModel)]="Cellphone" />
+      <input
+        id="DateOfBirth"
+        class="ux-column"
+        type="date"
+        [placeholder]="dateOfBirthPlaceholder"
+        [(ngModel)]="DateOfBirth"
+      />
+    </div>
+
+    <input
+      id="Password"
+      class="ux-line"
+      type="password"
+      autocomplete="new-password"
+      [placeholder]="passwordPlaceholder"
+      [(ngModel)]="Password"
+    />
+
+    <input
+      id="ReEnter"
+      class="ux-line"
+      type="password"
+      autocomplete="new-password"
+      [placeholder]="reenterPlaceholder"
+      [(ngModel)]="ReEnter"
+    />
+  </div>
+
+    @if (status) {
+      <div class="ux-status">{{ status }}</div>
+    }
+</div>

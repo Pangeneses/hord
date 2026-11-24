@@ -1,0 +1,76 @@
+<div class="ux-container">
+  <app-component-info class="ux-info"></app-component-info>
+  <div class="ux-card">
+    <div class="ux-navigation">
+      <div class="ux-nav-tab">
+        <div class="ux-active"></div>
+        <img class="ux-nav-tab-img" src="/public/icons/drama.svg" alt="Preview" />
+      </div>
+      <div class="ux-nav-tab" (click)="onDelete()">
+        <img class="ux-nav-tab-img" src="/public/icons/trash-2.svg" alt="Delete" />
+      </div>
+      @if (!isLive) {
+        <div class="ux-nav-tab" (click)="onExit()">
+          <img class="ux-nav-tab-img" src="/public/icons/x.svg" alt="Exit" />
+        </div>
+      }
+    </div>
+    <div class="ux-border">
+      <div class="ux-content">
+        <div class="ux-stream-minscreen">
+          @if (archiveURL) {
+            <video class="ux-stream-preview" [src]="archiveURL" controls></video>
+          } @else {
+            <video class="ux-stream-preview" #localPreview autoplay muted playsinline></video>
+            @if (isLive) {
+              <div class="ux-live-indicator">
+                <div class="ux-live-badge">🔴 LIVE</div>
+              </div>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ux-pallet">
+    <div class="ux-navigation">
+      <div class="ux-nav-tab">
+        <div class="ux-active"></div>
+        <img class="ux-nav-tab-img" src="/public/icons/clapperboard.svg" alt="Stream" />
+      </div>
+    </div>
+    <div class="ux-pod">
+      <div class="ux-chat">
+        <div class="ux-chat-messages">
+          @for (msg of messages; track $index) {
+            <div class="ux-chat-message">
+              <span class="ux-chat-user">{{ names[msg.UserID] || '...' }} </span>
+              <span class="ux-chat-time">{{ msg.CreatedDate | date: 'HH:mm:ss' }}</span>
+              <span class="ux-chat-user">: </span>
+              <span class="ux-chat-txt">{{ msg.Message }}</span>
+              <div class="ux-chat-time"></div>
+            </div>
+          }
+        </div>
+        <div class="ux-chat-input">
+          <textarea
+            class="ux-chat-input-box"
+            type="text"
+            [(ngModel)]="chatInput"
+            placeholder="Message..."
+          ></textarea>
+          <div class="ux-chat-button" (click)="sendMessage()">
+            <img class="ux-chat-img" src="/public/icons/send.svg" alt="start" />
+          </div>
+        </div>
+      </div>
+      @if (!isLive) {
+        <div class="ux-stream-btn" [class.ux-stream-btn-disabled]="!canStart" (click)="onToggleMode()">
+          START STREAM
+        </div>
+      } @else {
+        <div class="ux-stream-btn" (click)="onToggleMode()">END STREAM</div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+<div class="title-container">
+  @if (readonly) {
+    <div class="title-display" #titleInput>{{ value }}</div>
+  } @else {
+      @if (showPlaceholder) {
+        <div class="title-placeholder">{{ placeholder }}</div>
+      }
+    <div
+      #titleInput
+      class="title-input"
+      contenteditable="true"
+      [attr.contenteditable]="!disabled"
+      (focus)="onFocus()"
+      (blur)="onBlur($event)"
+      (input)="onInput($event)"
+    >
+    </div>
+  }
+</div>

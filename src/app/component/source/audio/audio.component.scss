@@ -1,0 +1,178 @@
+.ux-container {
+  position: relative;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  padding: 0.15rem;
+  gap: 0.15rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.ux-audio {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: row;  
+}
+
+.ux-audio-player {
+  flex: 1;
+  object-fit: contain;
+  max-height: 100%;
+  max-width: 100%;
+}
+
+.ux-add {
+  flex: 0 0 2rem;
+  font-size: 1.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid black;
+}
+
+.ux-add-disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ux-prop {
+  flex: 0 0 1.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: start;
+  gap: 0.15rem;
+}
+
+.ux-prop-lbl {
+  flex: 0 0 8rem;
+  font-size: 1rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: start;
+  padding-left: 0.5rem;
+  border: 1px solid black;
+}
+
+.ux-prop-val {
+  flex: 1;
+  font-size: 1rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: start;
+  padding-left: 0.5rem;
+  border: 1px solid black;
+}
+
+.ux-copy-url {
+  flex: 0 0 2rem;
+  font-size: 1.5rem;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid black;
+}
+
+.ux-indexer {
+  flex: 0 0 1.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 0.15rem;
+}
+      
+.ux-indexer-ico {
+  flex: 0 0 1.5rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid black;
+}
+  
+.ux-indexer-ico-img {
+  flex: 0 0 1.5rem;
+  max-height: 80%;;
+}
+
+.ux-indexer-txt {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid black;
+}
+
+.ux-indexer-of {
+  flex: 0 0 2rem;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid black;  
+}
+
+.ux-upload-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  background-color: rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.ux-upload-spinner {
+  width: 5rem;
+  height: 5rem;
+}
+
+.ux-copy-url,
+.ux-indexer-ico {
+  cursor: pointer;
+  user-select: none;
+}
+
+.ux-copy-url:hover {
+  color: rgb(40, 196, 25);
+}
+
+.ux-indexer-ico:hover {
+  filter: invert(55%) sepia(93%) saturate(1352%) hue-rotate(77deg) brightness(97%) contrast(92%);
+}
+
+.ux-blink {
+  animation: ux-blink 0.15s step-end 2;
+}
+
+@keyframes ux-blink {
+  0%  { background-color: transparent; }
+  50% { background-color: rgb(156, 218, 226); }
+}

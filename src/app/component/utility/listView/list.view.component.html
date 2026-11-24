@@ -1,0 +1,25 @@
+<div class="list-view-container">
+  @if (canGoUp) {
+    <div class="list-view-stem" (click)="up()">
+      <div class="list-view-label">..</div>
+    </div>
+  }
+
+  @for (node of stems; track node.id) {
+    <div class="list-view-stem" (click)="enter(node)">
+      <div class="list-view-label">{{ node.label }}</div>
+    </div>
+  }
+
+  @for (node of leaves; track node.id) {
+    <div
+      class="list-view-leaf"
+      [class.list-view-draft]="node.draft"
+      [class.list-view-selected]="node.id === selectedId"
+      (click)="select(node.id, node.label)"
+    >
+      <div class="list-view-spacer"></div>
+      <div class="list-view-label">{{ node.label }}</div>
+    </div>
+  }
+</div>

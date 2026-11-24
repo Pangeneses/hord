@@ -1,0 +1,65 @@
+.ux-container {
+  position: relative;
+  bottom: 0%;
+  height: 100%;
+  left: 0%;
+  width: 100%;
+  background-color: rgb(67, 94, 81);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.ux-card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+}
+
+.ux-spacer {
+  flex: 1;
+  font-size: 1.25em;
+  align-content: center;
+  justify-self: end;
+}
+
+.ux-cell {
+  flex: 5;
+  background-color: transparent;
+  border-color: black;
+}
+
+.ux-text {
+  display: flex;
+  font-size: 1.25em;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ux-text:hover {
+  text-decoration: underline;
+}
+
+.ux-text-copyright {
+  display: flex;
+  font-size: 1.25em;
+  align-items: center;
+  justify-content: center;
+}
+
+.site-popup {
+  position: fixed;
+  top: 0;
+  height: 100%;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: transparent;
+}

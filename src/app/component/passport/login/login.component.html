@@ -1,0 +1,44 @@
+<form class="login-card" (submit)="$event.preventDefault()">
+  <input
+    class="login-username"
+    #username
+    type="text"
+    name="username"
+    autocomplete="username"
+    placeholder="User Name"
+  />
+
+  <input
+    class="login-password"
+    #password
+    type="password"
+    name="password"
+    autocomplete="current-password"
+    placeholder="Password"
+  />
+
+  @if (errorMessage == '') {
+    <div class="login-invalid">
+      <img class="login-invalid-img" src="public/icons/hard-hat.svg" alt="Under Construction" />
+      <p>SITE UNDER CONSTRUCTION</p>
+    </div>
+  }
+
+  @if (errorMessage != '') {
+    <div class="login-invalid">
+      <p>{{ errorMessage }}</p>
+    </div>
+  }
+
+  <button class="login" type="submit" (click)="onLogin()">Login</button>
+
+  <div class="login-links">
+    <div class="login-link" (click)="newUser.emit()">Create New User</div>
+    <div class="login-link-divider">|</div>
+    <div class="login-link">Forgot Password</div>
+  </div>
+
+  <div class="login-copyright">
+    <p>©2025 All Rights Reserved</p>
+  </div>
+</form>

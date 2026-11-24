@@ -1,0 +1,29 @@
+<div class="ux-container">
+  <div class="ux-dropdown" (click)="toggleCategory()" [class.disabled]="isProducePage">
+    <div class="ux-input">▼ {{ selectedCategoryLabel }}</div>
+    @if (isCategoryOpen) {
+      <div class="ux-dropdown-list">
+        @for (category of categoryOptions; track category.value) {
+          <div class="ux-option" (click)="selectCategory(category); $event.stopPropagation()">
+            {{ category.label }}
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="ux-dropdown" (click)="toggleSubcategory()">
+    <div class="ux-input">▼ {{ selectedSubcategoryLabel }}</div>
+    @if (isSubcategoryOpen) {
+      <div class="ux-dropdown-list">
+        @for (subcategory of currentSubcategoryOptions; track subcategory.value) {
+          <div class="ux-option" (click)="selectSubcategory(subcategory); $event.stopPropagation()">
+            {{ subcategory.label }}
+          </div>
+        } @empty {
+          <div class="ux-option" style="opacity: 0.5">All</div>
+        }
+      </div>
+    }
+  </div>
+</div>

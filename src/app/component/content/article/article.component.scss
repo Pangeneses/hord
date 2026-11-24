@@ -1,0 +1,54 @@
+.ux-container {
+  position: relative;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  padding: 0.15rem;
+  gap: 0.15rem;
+  border: 1px solid black;
+  background-color: rgb(67, 94, 81);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.ux-nav {
+  flex: 0 0 2.0rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  background-color: rgb(67, 94, 81);
+}
+
+.ux-nav-btn {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #c6e0a7;
+}
+
+.ux-nav-img {
+  flex: 1;
+  max-width: 75%;
+}
+
+.ux-article {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-self: stretch;
+  overflow: auto;
+  scrollbar-color: rgb(67, 94, 81) #c6e0a7;
+  background-color: whitesmoke;
+}

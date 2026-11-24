@@ -1,0 +1,96 @@
+<div class="ux-container">
+  <app-component-info class="ux-info"></app-component-info>
+  <div class="ux-card">
+    <div class="ux-navigation">
+      <div class="ux-nav-tab" (click)="onHTML()">
+        @if (isHTML) {
+          <div class="ux-active"></div>
+        }
+        <img class="ux-nav-tab-img" src="/public/icons/code.svg" alt="HTML" />
+      </div>
+      <div class="ux-nav-tab" (click)="onCSS()">
+        @if (isCSS) {
+          <div class="ux-active"></div>
+        }
+        <img class="ux-nav-tab-img" src="/public/icons/file-braces.svg" alt="CSS" />
+      </div>
+      <div class="ux-nav-tab" (click)="onPreview()">
+        @if (isPreview) {
+          <div class="ux-active"></div>
+        }
+        <img class="ux-nav-tab-img" src="/public/icons/drama.svg" alt="Preview" />
+      </div>
+      <div class="ux-nav-tab" appBlink (click)="update(true, true, false, false, false)">
+        <img class="ux-nav-tab-img" src="/public/icons/save.svg" alt="Save" />
+      </div>
+      <div class="ux-nav-tab" appBlink (click)="onDelete()">
+        <img class="ux-nav-tab-img" src="/public/icons/trash-2.svg" alt="Delete" />
+      </div>
+      <div class="ux-nav-tab" (click)="onExit()">
+        <img class="ux-nav-tab-img" src="/public/icons/x.svg" alt="Exit" />
+      </div>
+    </div>
+    <div class="ux-content">
+      @if (isHTML) {
+        <textarea class="ux-article" spellcheck="false" [(ngModel)]="html"></textarea>
+      } @else if (isCSS) {
+        <textarea class="ux-article" spellcheck="false" [(ngModel)]="css"></textarea>
+      } @else if (isPreview) {
+        <app-component-render-html class="ux-preview" [html]="html" [css]="css" />
+      }
+    </div>
+  </div>
+  <div class="ux-pallet">
+    <div class="ux-navigation">
+      <div class="ux-nav-tab" (click)="onImage()">
+        @if (isImage) {
+          <div class="ux-active"></div>
+        }
+        <img class="ux-nav-tab-img" src="/public/icons/image.svg" alt="Image" />
+      </div>
+      <div class="ux-nav-tab" (click)="onAudio()">
+        @if (isAudio) {
+          <div class="ux-active"></div>
+        }
+        <img class="ux-nav-tab-img" src="/public/icons/audio-lines.svg" alt="Audio" />
+      </div>
+      <div class="ux-nav-tab" (click)="onVideo()">
+        @if (isVideo) {
+          <div class="ux-active"></div>
+        }
+        <img class="ux-nav-tab-img" src="/public/icons/video.svg" alt="Video" />
+      </div>
+    </div>
+    <app-component-image class="ux-source" [style.display]="isImage ? 'flex' : 'none'" />
+    <app-component-audio class="ux-source" [style.display]="isAudio ? 'flex' : 'none'" />
+    <app-component-video class="ux-source" [style.display]="isVideo ? 'flex' : 'none'" />
+  </div>
+  @if (isDelete) {
+    <div class="ux-modal">
+      <div class="ux-modal-card">
+        <div class="ux-modal-txt">Delete?</div>
+        <div class="ux-modal-nav">
+          <div class="ux-modal-btn" (click)="update(false, false, false, false, false)">Abort</div>
+          <div class="ux-modal-btn" (click)="update(false, false, true, true, true)">Delete</div>
+        </div>
+      </div>
+    </div>
+  }
+  @if (isExit) {
+    <div class="ux-modal">
+      <div class="ux-modal-card">
+        <div class="ux-modal-txt">Publish or Save Draft?</div>
+        <div class="ux-modal-nav">
+          <div class="ux-modal-btn" (click)="update(true, false, true, false, true)">PUBLISH</div>
+          <div class="ux-modal-btn" (click)="update(true, true, true, false, true)">DRAFT</div>
+          <div class="ux-modal-ico" (click)="update(false, false, true, true, true)">
+            <img class="ux-modal-ico-img" src="/public/icons/trash-2.svg" alt="Remove" />
+          </div>
+          <div class="ux-modal-ico" (click)="update(false, false, false, false, false)">
+            <img class="ux-modal-ico-img" src="/public/icons/x.svg" alt="Abort" />
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,359 @@
+.ux-backdrop {
+  position: fixed;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+}
+
+.ux-backdrop-img {
+  flex: 1;
+}
+
+.ux-container {
+  position: fixed;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.ux-banner {
+  flex: 0 0 14rem;
+  min-height: 0;
+  width: 100%;
+  background: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.ux-landing-img {
+  position: absolute;
+  top: 3rem;
+  height: 10rem;
+  left: 4rem;
+  width: 10rem;
+}
+
+.ux-user {
+  flex: 0 0 5rem;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: end;
+  padding: 1rem;
+}
+
+.ux-user-name {
+  flex: 0 0 22rem;
+  height: 100%;
+  min-height: 0;
+  font-family: 'Trebuchet MS' sans-serif;
+  display: flex;
+  flex-direction: row;
+  padding-left: 0.75rem;
+  border-left: 3px solid black;
+}
+
+.ux-user-name-txt {
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  font-size: 1.75em;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  color: black;
+}
+
+.ux-user-ico {
+  flex: 0 0 3.5rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.ux-user-ico-img {
+  flex: 1;
+  max-width: 80%;
+}
+
+.ux-banner-img {
+  flex: 0 0 5rem;
+  width: 100%;
+}
+
+.ux-navigation-container {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: end;
+  padding: 1rem;
+}
+
+.ux-navigation {
+  flex: 0 0 12rem;
+  display: flex;
+  flex-direction: row;
+  color: black;
+}
+
+.ux-navigation-ico {
+  flex: 0 0 2.5rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.ux-navigation-ico-img {
+  flex: 1;
+  max-width: 75%;
+}
+
+.ux-navigation-text {
+  flex: 1 1 auto;
+  font-size: 1.25em;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  padding: 0.15rem;
+  padding-left: 0.3rem;
+  margin-left: 0.4rem;
+  border-left: 3px solid black;
+}
+
+.ux-navigation-text-selected {
+  flex: 1 1 auto;
+  font-size: 1.25em;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  padding: 0.15rem;
+  padding-left: 0.3rem;
+  margin-left: 0.4rem;
+  color: rgb(230, 71, 71);
+  border-left: 3px solid black;
+}
+
+.ux-navigation-text:hover {
+  text-decoration: underline;
+}
+
+.ux-site {
+  flex: 0 0 calc(100% - 16.5rem);
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  padding: 2rem;
+  gap: 2rem;
+}
+
+.ux-navigator {
+  flex: 0 0 20rem;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 0.15rem;
+}
+
+.ux-navigator-card {
+  flex: 0 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.ux-navigator-tab {
+  flex: 0 0 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid black;
+  border-radius: 1em 0 0 1rem;
+  background-color: transparent;
+}
+
+.ux-navigator-tab-img {
+  flex: 1;
+  max-width: 75%;
+}
+
+.ux-profile {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.ux-avatar {
+  flex: 0 0 10.125rem;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+}
+
+.ux-avatar-img {
+  flex: 1;
+  object-fit: contain;
+  max-height: 100%;
+  max-width: 100%;
+}
+
+.ux-list-view-container {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+}
+
+.ux-list-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  overflow-y: scroll;
+  scrollbar-width: thin;
+  scrollbar-color: black transparent;
+}
+
+.ux-info {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.ux-info-title {
+  flex: 0 0 auto;
+  display: block;
+  width: 100%;
+  font-size: 1.25rem;
+  line-height: 1.5rem;
+  padding: 0.5rem;
+}
+
+.ux-info-desc {
+  flex: 1;
+  font-size: 1.25rem;
+  line-height: 1.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  white-space: pre-wrap;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: black transparent;
+  padding: 0.5rem;
+}
+
+.ux-info-date {
+  flex: 0 0 2rem;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  padding-left: 0.5rem;
+}
+
+.ux-bio {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.ux-bio-name {
+  flex: 0 0 4rem;
+  font-size: 1.25rem;
+  line-height: 1.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: black transparent;
+  padding: 0.5rem;
+}
+
+.ux-bio-desc {
+  flex: 1;
+  font-size: 1.25rem;
+  line-height: 1.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: black transparent;
+  padding: 0.5rem;
+}
+
+.ux-bio-date {
+  flex: 0 0 2rem;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  padding-left: 0.5rem;
+}
+
+.ux-router {
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+}
+
+.ux-calendar {
+  flex: 0 0 20rem;
+  height: 100%;
+}
+
+.ux-footer {
+  flex: 0 0 2.5rem;
+}
+
+.ux-options {
+    position: fixed;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    z-index: 100;
+}
+
+.ux-navigator-tab {
+  cursor: pointer;
+  user-select: none;
+}
+
+.ux-navigator-tab:hover {
+  filter: invert(55%) sepia(93%) saturate(1352%) hue-rotate(77deg) brightness(97%) contrast(92%);
+}
+
+.ux-blink {
+  animation: ux-blink 0.15s step-end 2;
+}
+
+@keyframes ux-blink {
+  0%  { background-color: transparent; }
+  50% { background-color: rgb(156, 218, 226); }
+}

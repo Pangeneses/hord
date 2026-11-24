@@ -1,0 +1,35 @@
+<div class="ux-container">
+  @if (userRole === RoleEnum.Baphomet) {
+    <div class="ux-nav">
+      @if (this.CurrentDoc.html !== '') {
+        @if (this.CurrentDoc) {
+          <div class="ux-nav-btn" (click)="onLink()">
+            <img class="ux-nav-img" src="/public/icons/link.svg" alt="Link" />
+          </div>
+        }
+        @if (this.CurrentDoc.userID === CurrentUser?.ID) {
+          <div class="ux-nav-btn" (click)="onEdit()">
+            <img class="ux-nav-img" src="/public/icons/file-edit.svg" alt="Edit Article" />
+          </div>
+        }
+      }
+      <div class="ux-nav-btn" (click)="onNew()">
+        <img class="ux-nav-img" src="/public/icons/file-plus.svg" alt="New Article" />
+      </div>
+    </div>
+  } @else {
+    <div class="ux-nav">
+      @if (this.CurrentDoc.html !== '') {
+        <div class="ux-nav-btn" (click)="onLink()">
+          <img class="ux-nav-img" src="/public/icons/link.svg" alt="Link" />
+        </div>
+      } @else {
+        <div class="ux-nav-btn">
+          <img class="ux-nav-img" src="/public/icons/eye-off.svg" alt="Link" />
+        </div>
+      }
+    </div>
+  }
+
+  <app-component-render-html class="ux-article" [html]="CurrentDoc.html" [css]="CurrentDoc.css" />
+</div>

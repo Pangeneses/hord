@@ -1,0 +1,14 @@
+.landing-container {
+  position: static;
+  background-color: rgb(67, 94, 81);
+}
+
+.landing {
+  position: fixed;
+  object-fit: contain;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: 90%;
+  width: 90%;
+}
