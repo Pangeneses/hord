@@ -33,7 +33,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #e0a7d5;
+  background-color: rgb(227, 186, 255);
 }
 
 .ux-nav-img {
@@ -49,6 +49,6 @@
   flex-direction: row;
   justify-self: stretch;
   overflow: auto;
-  scrollbar-color: rgb(67, 94, 81) rgb(227, 186, 255);
+  scrollbar-color: rgb(201, 97, 194) rgb(227, 186, 255);
   background-color: whitesmoke;
 }
