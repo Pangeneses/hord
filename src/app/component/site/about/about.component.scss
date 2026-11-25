@@ -37,7 +37,9 @@
 }
 
 .ux-close img {
-  flex: 0 0 70%;
+  flex: 1;
+  min-width: 0;
+  max-width: 70%;
 }
 
 .ux-content {
