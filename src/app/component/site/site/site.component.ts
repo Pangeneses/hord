@@ -37,6 +37,16 @@ type Section = (typeof SECTIONS)[number] | '';
 
 const HEADERS = ['compose', 'shoot', 'film', 'broadcast', 'record', 'list', 'sale'];
 
+const EDITOR_SECTION: Record<string, string> = {
+  compose: 'article',
+  shoot: 'gallery',
+  film: 'video',
+  broadcast: 'stream',
+  record: 'album',
+  list: 'shop',
+  sale: 'shop',
+};
+
 type Panel = 'nav' | 'info' | 'bio' | 'artists';
 
 type NavLink = { key: string; label: string; icon: string; href: string };
@@ -172,8 +182,12 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
         this.cdr.detectChanges();
       });
 
+    const editor = this.router.url.split(/[/?#]/).find((s) => s in EDITOR_SECTION);
+
     if (this.router.url === '/site' || this.router.url === '/site/') {
       this.router.navigate(['/site', this.LANDING_DOC_ID]);
+    } else if (editor) {
+      this.router.navigate(['/site', EDITOR_SECTION[editor]], { replaceUrl: true });
     }
   }
 
