@@ -72,17 +72,13 @@ export class ListViewComponent implements OnChanges {
       this.originalNodes = structuredClone(changes['nodes'].currentValue);
     }
 
-    const rangeChanged =
-      (!!changes['FromDate'] && !changes['FromDate'].firstChange) ||
-      (!!changes['ToDate'] && !changes['ToDate'].firstChange);
-
     const categoryId = this.categoryId;
     const subcategoryId = this.subcategoryId;
     const selectedId = this.selectedId;
 
     this.reset();
 
-    if (rangeChanged && categoryId) {
+    if (categoryId) {
       this.restore(categoryId, subcategoryId);
       this.selectedId = selectedId;
     }
