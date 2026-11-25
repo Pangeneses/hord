@@ -96,7 +96,12 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
     { key: 'artists', icon: 'users.svg', alt: 'Artists' },
   ];
 
-  @ViewChild(ListViewComponent) listComponent?: ListViewComponent;
+  listComponent?: ListViewComponent;
+
+  @ViewChild(ListViewComponent) set listView(component: ListViewComponent | undefined) {
+    this.listComponent = component;
+    if (component && this.restoreCategory) setTimeout(() => this.applyRestore(), 0);
+  }
 
   @Input() CurrentUser: UserExtended | null = null;
 
@@ -260,10 +265,7 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
   restoreTo(heading: string, category: string, subcategory: string): void {
     this.restoreCategory = category;
     this.restoreSubcategory = subcategory;
-    this.router.navigate(['/site', heading]).then(() => {
-      this.cdr.detectChanges();
-      this.applyRestore();
-    });
+    this.router.navigate(['/site', heading]);
   }
 
   private applyRestore(): void {
