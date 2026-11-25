@@ -260,7 +260,10 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
   restoreTo(heading: string, category: string, subcategory: string): void {
     this.restoreCategory = category;
     this.restoreSubcategory = subcategory;
-    this.router.navigate(['/site', heading]);
+    this.router.navigate(['/site', heading]).then(() => {
+      this.cdr.detectChanges();
+      this.applyRestore();
+    });
   }
 
   private applyRestore(): void {
