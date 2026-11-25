@@ -35,7 +35,6 @@ export class ShopComponent implements OnInit, OnDestroy {
 
   listings: HtmlDocumentExtended[] = [];
 
-
   constructor(
     private userService: UserService,
     private routerEventService: RouterEventService,

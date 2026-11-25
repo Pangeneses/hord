@@ -20,6 +20,7 @@ import {
   RoleEnum,
 } from 'src/app/types/enum.types';
 import { DocumentService } from 'src/app/service/document.service';
+import { ListRestoreService } from 'src/app/service/list.restore.service';
 import { UserExtended } from 'src/app/types/user.types';
 import { HtmlDocumentExtended } from 'src/app/types/document.types';
 
@@ -60,6 +61,7 @@ export class ListViewComponent implements OnChanges {
   constructor(
     private router: Router,
     private documentService: DocumentService,
+    private listRestore: ListRestoreService,
     private cdr: ChangeDetectorRef,
   ) {}
 
@@ -100,6 +102,19 @@ export class ListViewComponent implements OnChanges {
     this.categoryId = '';
     this.subcategoryId = '';
     this.selectedId = '';
+
+    if (this.listRestore.category) this.restorePending();
+  }
+
+  private restorePending(): void {
+    const stem = this.findStem(this.listRestore.category);
+    const sub = stem?.children.find(
+      (n): n is ListViewStem => isStem(n) && n.label === this.listRestore.subcategory,
+    );
+    this.listRestore.clear();
+
+    if (stem) this.enter(stem);
+    if (sub) this.enter(sub);
   }
 
   enter(node: ListViewStem): void {

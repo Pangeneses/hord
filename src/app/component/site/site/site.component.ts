@@ -16,6 +16,7 @@ import { filter, merge, Subject, takeUntil } from 'rxjs';
 import { UserService } from 'src/app/service/user.service';
 import { DocumentService } from 'src/app/service/document.service';
 import { RouterEventService } from 'src/app/service/router.event.service';
+import { ListRestoreService } from 'src/app/service/list.restore.service';
 
 import { BlinkDirective } from 'src/app/directive/blink.directive';
 
@@ -96,12 +97,7 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
     { key: 'artists', icon: 'users.svg', alt: 'Artists' },
   ];
 
-  listComponent?: ListViewComponent;
-
-  @ViewChild(ListViewComponent) set listView(component: ListViewComponent | undefined) {
-    this.listComponent = component;
-    if (component && this.restoreCategory) setTimeout(() => this.applyRestore(), 0);
-  }
+  @ViewChild(ListViewComponent) listComponent?: ListViewComponent;
 
   @Input() CurrentUser: UserExtended | null = null;
 
@@ -127,9 +123,6 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
   isNavigate = false;
   isPassport = false;
 
-  private restoreCategory = '';
-  private restoreSubcategory = '';
-
   m_from: Date = new Date();
   m_to: Date = new Date();
 
@@ -141,6 +134,7 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
     private userService: UserService,
     private routerEventService: RouterEventService,
     private documentService: DocumentService,
+    private listRestore: ListRestoreService,
     private cdr: ChangeDetectorRef,
   ) {}
 
@@ -171,7 +165,6 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
       .on('site')
       .pipe(takeUntil(this.destroy$))
       .subscribe(({ event, payload }) => {
-                console.log('2 site event', event, payload);
         if (event === 'restore' && payload?.category) {
           this.restoreTo(this.section || 'shop', payload.category, payload.subcategory ?? '');
         }
@@ -193,7 +186,6 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
         this.syncRoute(e.urlAfterRedirects);
         this.listComponent?.reset();
         this.cdr.detectChanges();
-        this.applyRestore();
       });
 
     const editor = pageLoaded
@@ -263,25 +255,8 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   restoreTo(heading: string, category: string, subcategory: string): void {
-    this.restoreCategory = category;
-    this.restoreSubcategory = subcategory;
+    this.listRestore.set(category, subcategory);
     this.router.navigate(['/site', heading]);
-  }
-
-  private applyRestore(): void {
-        console.log('3 apply', this.restoreCategory, this.restoreSubcategory, !!this.listComponent);
-    if (!this.restoreCategory || !this.listComponent) return;
-
-    const categoryStem = this.categoryTree.find((s) => s.id === this.restoreCategory);
-    const subcategoryStem = categoryStem?.children.find(
-      (s): s is ListViewStem => isStem(s) && s.label === this.restoreSubcategory,
-    );
-
-    this.restoreCategory = '';
-    this.restoreSubcategory = '';
-
-    if (categoryStem) this.listComponent.enter(categoryStem);
-    if (subcategoryStem) this.listComponent.enter(subcategoryStem);
   }
 
   setDocument(doc: HtmlDocumentExtended | null): void {
