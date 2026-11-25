@@ -21,15 +21,15 @@
   left: 50%;
   width: 45rem;
   transform: translate(-50%, -50%);
-  padding: 0.15rem;
   display: flex;
   flex-direction: row;
+  padding: 0.15rem;
   gap: 0.15rem;
   background-color: rgb(219, 206, 160);
 }
 
 .ux-close {
-  flex: 0 0 3rem;
+  flex: 0 0 2rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -37,7 +37,7 @@
 }
 
 .ux-close img {
-  width: 95%;
+  flex: 0 0 70%;
 }
 
 .ux-content {
