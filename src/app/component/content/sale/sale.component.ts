@@ -87,6 +87,7 @@ export class SaleComponent implements OnInit, OnDestroy {
   }
 
   onBack(): void {
+        console.log('1 back', this.CurrentDoc.category, this.CurrentDoc.subcategory);
     this.routerEventService.emit('site', 'restore', {
       category: this.CurrentDoc.category,
       subcategory: this.CurrentDoc.subcategory,

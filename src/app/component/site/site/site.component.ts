@@ -166,6 +166,7 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
       .on('site')
       .pipe(takeUntil(this.destroy$))
       .subscribe(({ event, payload }) => {
+                console.log('2 site event', event, payload);
         if (event === 'restore' && payload?.category) {
           this.restoreTo(this.section || 'shop', payload.category, payload.subcategory ?? '');
         }
@@ -263,6 +264,7 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private applyRestore(): void {
+        console.log('3 apply', this.restoreCategory, this.restoreSubcategory, !!this.listComponent);
     if (!this.restoreCategory || !this.listComponent) return;
 
     const categoryStem = this.categoryTree.find((s) => s.id === this.restoreCategory);
