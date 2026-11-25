@@ -199,6 +199,7 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
   private syncRoute(url: string): void {
     const segments = url.split(/[/?#]/);
     this.section = SECTIONS.find((s) => segments.includes(s)) ?? '';
+    if (this.section === 'shop' && this.panel === 'info') this.panel = 'nav';
     this.isNavigate = HEADERS.some((r) => segments.includes(r));
   }
 
