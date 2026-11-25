@@ -51,7 +51,7 @@ export enum ArtsEnum {
   ArtHistory = 'Art History',
   Literature = 'Literature',
   Crafting = 'Crafting',
-  WildLife = 'Wild Life',
+  Photography = 'Photography',
 }
 
 export enum MusicEnum {

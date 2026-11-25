@@ -30,8 +30,7 @@ import { VideoComponent } from '../../source/video/video.component';
 import { environment } from 'src/app/environments/environment';
 
 import { UserExtended } from 'src/app/types/user.types';
-import { CategoryEnum, AllEnum, RoleEnum } from 'src/app/types/enum.types';
-import { ImageProps, VideoProps, AudioProps } from 'src/app/types/media.types';
+import { RoleEnum } from 'src/app/types/enum.types';
 import { HtmlDocument, HtmlDocumentExtended } from 'src/app/types/document.types';
 
 @Component({
@@ -116,12 +115,6 @@ export class ComposeComponent implements OnInit, AfterViewInit, OnChanges, OnDes
               });
             });
           });
-        } else if (!this.CurrentDoc && this.CurrentUser) {
-          this.documentService
-            .create(this.blankDocument(this.CurrentUser.ID))
-            .subscribe((document) => {
-              this.CurrentDoc = document;
-            });
         }
       });
   }
@@ -179,23 +172,6 @@ export class ComposeComponent implements OnInit, AfterViewInit, OnChanges, OnDes
     this.isVideo = true;
   }
 
-  private blankDocument(userID: string): HtmlDocument {
-    return {
-      userID,
-      title: '',
-      info: '',
-      heading: this.HEADING,
-      category: CategoryEnum.All,
-      subcategory: AllEnum.All,
-      html: '',
-      css: '',
-      img: [],
-      audio: [],
-      video: [],
-      draft: true,
-    };
-  }
-
   @HostListener('window:pagehide')
   onPageHide(): void {
     const media = {
@@ -247,16 +223,12 @@ export class ComposeComponent implements OnInit, AfterViewInit, OnChanges, OnDes
       if (!this.CurrentDoc || !this.CurrentDoc.DocumentID) {
         this.documentService.create(payload).subscribe((document) => {
           this.CurrentDoc = document;
-          Object.assign(this.CurrentDoc, payload);
-
-          this.documentService.patch(this.CurrentDoc.DocumentID, this.CurrentDoc).subscribe(() => {
-            if (clear) {
-              this.imageComponent.resetMedia();
-              this.audioComponent.resetMedia();
-              this.videoComponent.resetMedia();
-            }
-            if (exit) this.route.navigate(['/site', this.HEADING]);
-          });
+          if (clear) {
+            this.imageComponent.resetMedia();
+            this.audioComponent.resetMedia();
+            this.videoComponent.resetMedia();
+          }
+          if (exit) this.route.navigate(['/site', this.HEADING]);
         });
 
         this.isDelete = false;
@@ -308,75 +280,5 @@ export class ComposeComponent implements OnInit, AfterViewInit, OnChanges, OnDes
     this.isDelete = false;
     this.isExit = false;
     this.cdr.detectChanges();
-  }
-
-  async imgPropsFromUrl(url: string): Promise<ImageProps> {
-    const fullUrl = `${this.IMAGE_REPO}/image/${url}`;
-    const res = await fetch(fullUrl);
-    const blob = await res.blob();
-    const file = new File([blob], url, { type: blob.type });
-
-    return new Promise((resolve) => {
-      const img = new Image();
-      img.onload = () => {
-        resolve({
-          type: blob.type,
-          size: blob.size,
-          width: img.naturalWidth,
-          height: img.naturalHeight,
-          aspect: img.naturalWidth / img.naturalHeight,
-          url,
-          file,
-        });
-        URL.revokeObjectURL(img.src);
-      };
-      img.src = URL.createObjectURL(blob);
-    });
-  }
-
-  async audioPropsFromUrl(url: string): Promise<AudioProps> {
-    const fullUrl = `${this.IMAGE_REPO}/audio/${url}`;
-    const res = await fetch(fullUrl);
-    const blob = await res.blob();
-    const file = new File([blob], url, { type: blob.type });
-
-    return new Promise((resolve) => {
-      const audio = new Audio();
-      audio.onloadedmetadata = () => {
-        resolve({
-          type: blob.type,
-          size: blob.size,
-          length: audio.duration,
-          url,
-          file,
-        });
-        URL.revokeObjectURL(audio.src);
-      };
-      audio.src = URL.createObjectURL(blob);
-    });
-  }
-
-  async videoPropsFromUrl(url: string): Promise<VideoProps> {
-    const fullUrl = `${this.IMAGE_REPO}/video/${url}`;
-    const res = await fetch(fullUrl);
-    const blob = await res.blob();
-    const file = new File([blob], url, { type: blob.type });
-
-    return new Promise((resolve) => {
-      const video = document.createElement('video');
-      video.onloadedmetadata = () => {
-        resolve({
-          type: blob.type,
-          size: blob.size,
-          width: video.videoWidth,
-          height: video.videoHeight,
-          aspect: video.videoWidth / video.videoHeight,
-          url,
-          file,
-        });
-        URL.revokeObjectURL(video.src);
-      };
-      video.src = URL.createObjectURL(blob);
-    });
   }
 }

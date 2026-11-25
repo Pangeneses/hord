@@ -12,6 +12,7 @@ import {
   ChangeDetectorRef,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { Subject, Subscription, takeUntil } from 'rxjs';
 
 import { UserService } from 'src/app/service/user.service';
@@ -25,7 +26,6 @@ import { environment } from 'src/app/environments/environment';
 import { UserExtended } from 'src/app/types/user.types';
 import { CategoryEnum, RoleEnum, AllEnum } from 'src/app/types/enum.types';
 import { HtmlDocumentExtended } from 'src/app/types/document.types';
-import { Router } from '@angular/router';
 import { ChatMessage } from 'src/app/types/chat.types';
 
 @Component({
@@ -36,8 +36,16 @@ import { ChatMessage } from 'src/app/types/chat.types';
 })
 export class StreamComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
   readonly IMAGE_REPO: string = environment.endpoints.cerberus.public;
+  readonly HEADING = 'stream';
 
-  @ViewChild('livePlayer') livePlayer!: ElementRef<HTMLVideoElement>;
+  private player?: ElementRef<HTMLVideoElement>;
+
+  // The template swaps the <video #livePlayer> element when fullscreen toggles;
+  // attach the existing live stream to whichever element is current.
+  @ViewChild('livePlayer') set livePlayer(el: ElementRef<HTMLVideoElement> | undefined) {
+    this.player = el;
+    this.attachPlayer();
+  }
 
   @Input() CurrentUser: UserExtended | null = null;
 
@@ -47,22 +55,7 @@ export class StreamComponent implements OnInit, AfterViewInit, OnChanges, OnDest
 
   RoleEnum = RoleEnum;
 
-  CurrentDoc: HtmlDocumentExtended = {
-    DocumentID: '',
-    userID: this.CurrentUser ? this.CurrentUser.ID : '',
-    title: '',
-    info: '',
-    heading: 'video',
-    category: CategoryEnum.All,
-    subcategory: AllEnum.All,
-    html: '',
-    css: '',
-    img: [],
-    audio: [],
-    video: [],
-    draft: true,
-    CreatedDate: '',
-  };
+  CurrentDoc: HtmlDocumentExtended = this.blankDocument();
 
   platform: string = '';
 
@@ -78,7 +71,7 @@ export class StreamComponent implements OnInit, AfterViewInit, OnChanges, OnDest
   private chatSub?: Subscription;
   private pollSub?: Subscription;
 
-  private querySub: any;
+  private consumingId = '';
 
   isFullscreen = false;
 
@@ -99,12 +92,13 @@ export class StreamComponent implements OnInit, AfterViewInit, OnChanges, OnDest
         this.userRole = this.CurrentUser.Role;
       }
     });
+
     this.routerEventService
-      .on('stream')
+      .on(this.HEADING)
       .pipe(takeUntil(this.destroy$))
       .subscribe(({ event, payload }) => {
-        if (event === 'load' && payload?.['docID']) {
-          this.load(payload['docID'] as string);
+        if (event === 'load' && payload?.docID) {
+          this.load(payload.docID);
         }
       });
   }
@@ -114,26 +108,43 @@ export class StreamComponent implements OnInit, AfterViewInit, OnChanges, OnDest
   ngOnChanges(changes: SimpleChanges): void {}
 
   ngOnDestroy(): void {
-    this.chatSub?.unsubscribe();
-    this.pollSub?.unsubscribe();
-    this.chatService.leave();
-
-    this.streamService.disconnectSocket();
-
-    if (this.querySub) this.querySub.unsubscribe();
-
-    if (this.CurrentDoc?.video.length === 0 && this.CurrentDoc?.html) {
-      this.streamService.stopConsuming(this.CurrentDoc?.html);
-    }
-
+    this.stopLive();
     this.destroy$.next();
     this.destroy$.complete();
   }
 
+  private blankDocument(): HtmlDocumentExtended {
+    return {
+      DocumentID: '',
+      userID: '',
+      title: '',
+      info: '',
+      heading: this.HEADING,
+      category: CategoryEnum.All,
+      subcategory: AllEnum.All,
+      html: '',
+      css: '',
+      img: [],
+      audio: [],
+      video: [],
+      draft: true,
+      CreatedDate: '',
+    };
+  }
+
+  get isLive(): boolean {
+    return this.CurrentDoc.video.length === 0 && this.CurrentDoc.html !== '';
+  }
+
+  /* ===================== LOAD ===================== */
+
   load(id: string): void {
     this.documentService.getByID(id).subscribe((doc) => {
+      this.stopLive();
       this.CurrentDoc = doc;
-      if (doc.html) {
+      this.cdr.detectChanges();
+
+      if (this.isLive) {
         this.startViewing(doc.html);
         this.chatService.join(doc.html);
         this.chatSub = this.chatService.messages$.subscribe((msgs) => {
@@ -149,24 +160,43 @@ export class StreamComponent implements OnInit, AfterViewInit, OnChanges, OnDest
     this.streamService.connectSocket();
     try {
       this.liveMediaStream = await this.streamService.startConsuming(streamId);
-      this.cdr.detectChanges();
-      setTimeout(() => {
-        if (this.livePlayer?.nativeElement) {
-          const video = this.livePlayer.nativeElement;
-          video.srcObject = this.liveMediaStream;
-          video.onloadedmetadata = () => {
-            video
-              .play()
-              .then(() => console.log('playing'))
-              .catch((e) => console.error('play error', e));
-          };
-          video.onerror = (e) => console.error('video error', e);
-        }
-      }, 200);
+      this.consumingId = streamId;
+      this.attachPlayer();
     } catch (err) {
       console.error('startViewing error', err);
     }
   }
+
+  private attachPlayer(): void {
+    const video = this.player?.nativeElement;
+    if (!video || !this.liveMediaStream || video.srcObject === this.liveMediaStream) return;
+
+    video.srcObject = this.liveMediaStream;
+    video.onloadedmetadata = () => {
+      video.play().catch((e) => console.error('play error', e));
+    };
+    video.onerror = (e) => console.error('video error', e);
+  }
+
+  // Tears down the previous live view before another document loads or on leave.
+  private stopLive(): void {
+    this.chatSub?.unsubscribe();
+    this.pollSub?.unsubscribe();
+    this.chatSub = undefined;
+    this.pollSub = undefined;
+    this.chatService.leave();
+
+    if (this.consumingId) {
+      this.streamService.stopConsuming(this.consumingId);
+      this.consumingId = '';
+    }
+    this.streamService.disconnectSocket();
+
+    this.liveMediaStream = null;
+    this.messages = [];
+  }
+
+  /* ===================== UI ===================== */
 
   onLink(): void {
     const url = `${window.location.origin}/site/${this.CurrentDoc.DocumentID}`;
@@ -176,14 +206,13 @@ export class StreamComponent implements OnInit, AfterViewInit, OnChanges, OnDest
   onEdit(): void {
     this.router.navigate(['/site/broadcast']).then(() => {
       setTimeout(() => {
-        this.routerEventService.emit('stream', 'load', { docID: this.CurrentDoc?.DocumentID });
+        this.routerEventService.emit(this.HEADING, 'load', { docID: this.CurrentDoc.DocumentID });
       }, 100);
     });
   }
 
   onNew(): void {
     this.router.navigate(['/site/broadcast']);
-    this.routerEventService.emit('stream', 'video', {});
   }
 
   private resolveNames(msgs: ChatMessage[]): void {
@@ -199,16 +228,13 @@ export class StreamComponent implements OnInit, AfterViewInit, OnChanges, OnDest
 
   sendMessage(): void {
     const text = this.chatInput.trim();
-    if (!text || !this.CurrentDoc?.html) return;
+    if (!text || !this.CurrentUser?.ID || !this.isLive) return;
     this.chatInput = '';
-    this.chatService.send(this.CurrentUser!.ID, text).subscribe();
+    this.chatService.send(this.CurrentUser.ID, text).subscribe();
   }
 
-  onFullscreen() {
+  onFullscreen(): void {
     this.isFullscreen = !this.isFullscreen;
-    if (this.CurrentDoc.html) {
-      this.startViewing(this.CurrentDoc.html);
-    }
     this.cdr.detectChanges();
   }
 }

@@ -27,7 +27,7 @@ import { ImageComponent } from '../../source/image/image.component';
 import { environment } from 'src/app/environments/environment';
 
 import { UserExtended } from 'src/app/types/user.types';
-import { CategoryEnum, AllEnum, RoleEnum } from 'src/app/types/enum.types';
+import { RoleEnum } from 'src/app/types/enum.types';
 import { HtmlDocument, HtmlDocumentExtended } from 'src/app/types/document.types';
 
 @Component({
@@ -82,12 +82,6 @@ export class ShootComponent implements OnInit, AfterViewInit, OnChanges, OnDestr
               this.cdr.detectChanges();
             });
           });
-        } else if (!this.CurrentDoc && this.CurrentUser) {
-          this.documentService
-            .create(this.blankDocument(this.CurrentUser.ID))
-            .subscribe((document) => {
-              this.CurrentDoc = document;
-            });
         }
       });
   }
@@ -107,23 +101,6 @@ export class ShootComponent implements OnInit, AfterViewInit, OnChanges, OnDestr
 
   onExit(): void {
     this.isExit = true;
-  }
-
-  private blankDocument(userID: string): HtmlDocument {
-    return {
-      userID,
-      title: '',
-      info: '',
-      heading: this.HEADING,
-      category: CategoryEnum.All,
-      subcategory: AllEnum.All,
-      html: '',
-      css: '',
-      img: [],
-      audio: [],
-      video: [],
-      draft: true,
-    };
   }
 
   @HostListener('window:pagehide')
@@ -171,11 +148,8 @@ export class ShootComponent implements OnInit, AfterViewInit, OnChanges, OnDestr
       if (!this.CurrentDoc || !this.CurrentDoc.DocumentID) {
         this.documentService.create(payload).subscribe((document) => {
           this.CurrentDoc = document;
-          Object.assign(this.CurrentDoc, payload);
-          this.documentService.patch(this.CurrentDoc.DocumentID, this.CurrentDoc).subscribe(() => {
-            if (clear) this.imageComponent.resetMedia();
-            if (exit) this.route.navigate(['/site', this.HEADING]);
-          });
+          if (clear) this.imageComponent.resetMedia();
+          if (exit) this.route.navigate(['/site', this.HEADING]);
         });
         this.isDelete = false;
         this.isExit = false;

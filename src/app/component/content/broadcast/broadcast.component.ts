@@ -12,8 +12,8 @@ import {
   ChangeDetectorRef,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Subject, Subscription, takeUntil, firstValueFrom } from 'rxjs';
 import { Router } from '@angular/router';
+import { Subject, Subscription, takeUntil, firstValueFrom } from 'rxjs';
 
 import { UserService } from 'src/app/service/user.service';
 import { RouterEventService } from 'src/app/service/router.event.service';
@@ -27,10 +27,11 @@ import { InfoComponent } from '../../source/info/info.component';
 import { environment } from 'src/app/environments/environment';
 
 import { UserExtended } from 'src/app/types/user.types';
-import { CategoryEnum, AllEnum, RoleEnum } from 'src/app/types/enum.types';
+import { RoleEnum } from 'src/app/types/enum.types';
 import { HtmlDocument, HtmlDocumentExtended } from 'src/app/types/document.types';
 import { ChatMessage } from 'src/app/types/chat.types';
-import { VideoProps } from 'src/app/types/media.types';
+
+const RECORDING_TYPES = ['video/webm;codecs=vp9,opus', 'video/webm', 'video/mp4'];
 
 @Component({
   selector: 'app-component-broadcast',
@@ -40,6 +41,7 @@ import { VideoProps } from 'src/app/types/media.types';
 })
 export class BroadcastComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
   readonly IMAGE_REPO: string = environment.endpoints.cerberus.public;
+  readonly HEADING = 'stream';
 
   @ViewChild(InfoComponent) infoComponent!: InfoComponent;
   @ViewChild('localPreview', { static: false }) localPreview!: ElementRef<HTMLVideoElement>;
@@ -69,12 +71,6 @@ export class BroadcastComponent implements OnInit, AfterViewInit, OnChanges, OnD
   private chatSub?: Subscription;
   private pollSub?: Subscription;
 
-  filmIndex = 0;
-  videoIndex = 0;
-  videoProps: VideoProps[] = [
-    { type: '', size: 0, width: 0, height: 0, aspect: 0, url: '', file: new File([], '') },
-  ];
-
   constructor(
     private userService: UserService,
     private routerEventService: RouterEventService,
@@ -95,44 +91,26 @@ export class BroadcastComponent implements OnInit, AfterViewInit, OnChanges, OnD
     });
 
     this.routerEventService
-      .on('stream')
+      .on(this.HEADING)
       .pipe(takeUntil(this.destroy$))
       .subscribe(({ event, payload }) => {
-        if (event === 'load' && payload?.['docID']) {
+        if (event === 'load' && payload?.docID) {
           this.documentService.getByID(payload.docID).subscribe((document) => {
             this.CurrentDoc = document;
-            this.loadProps(this.CurrentDoc).then(() => {
-              this.cdr.detectChanges();
-            });
-          });
-        } else if (!this.CurrentDoc && this.CurrentUser) {
-          const doc: HtmlDocument = {
-            userID: this.CurrentUser.ID,
-            title: '',
-            info: '',
-            heading: 'stream',
-            category: CategoryEnum.All,
-            subcategory: AllEnum.All,
-            html: '',
-            css: '',
-            img: [],
-            audio: [],
-            video: [],
-            draft: true,
-          };
-          this.documentService.create(doc).subscribe((document) => {
-            this.CurrentDoc = document;
+            this.cdr.detectChanges();
           });
         }
       });
   }
 
   ngAfterViewInit(): void {}
+
   ngOnChanges(changes: SimpleChanges): void {}
 
   ngOnDestroy(): void {
-    this.chatSub?.unsubscribe();
-    this.pollSub?.unsubscribe();
+    // Leaving mid-stream: release the camera and the producer. The recording
+    // can't finish uploading once the page is gone, so it is discarded.
+    if (this.isLive) this.stopBroadcast(false);
     this.destroy$.next();
     this.destroy$.complete();
   }
@@ -150,7 +128,7 @@ export class BroadcastComponent implements OnInit, AfterViewInit, OnChanges, OnD
 
   onExit(): void {
     if (this.isLive) return;
-    this.route.navigate(['/site/stream']);
+    this.route.navigate(['/site', this.HEADING]);
   }
 
   onToggleMode(): void {
@@ -162,8 +140,6 @@ export class BroadcastComponent implements OnInit, AfterViewInit, OnChanges, OnD
     }
   }
 
-  // ── Upload mode ──────────────────────────────────────────────
-
   onDelete(): void {
     if (this.isLive) this.stopBroadcast(false);
 
@@ -174,12 +150,17 @@ export class BroadcastComponent implements OnInit, AfterViewInit, OnChanges, OnD
       this.CurrentDoc = null;
     }
 
-    this.route.navigate(['/site/stream']);
+    this.route.navigate(['/site', this.HEADING]);
   }
 
-  // ── Live mode ────────────────────────────────────────────────
+  /* ===================== LIVE ===================== */
 
   async startBroadcast(): Promise<void> {
+    if (!this.CurrentUser?.ID) {
+      alert('No valid user; cannot start stream.');
+      return;
+    }
+
     if (!this.infoComponent.title() || !this.infoComponent.info()) {
       alert('Title and info are required.');
       return;
@@ -188,29 +169,6 @@ export class BroadcastComponent implements OnInit, AfterViewInit, OnChanges, OnD
     if (this.infoComponent.filter().category === 'All') {
       alert('Cannot start stream: required category selection.');
       return;
-    }
-
-    if (!this.CurrentDoc) {
-      if (!this.CurrentUser) {
-        alert('No valid user; cannot start stream.');
-        return;
-      }
-      this.CurrentDoc = await firstValueFrom(
-        this.documentService.create({
-          userID: this.CurrentUser.ID,
-          title: '',
-          info: '',
-          heading: 'stream',
-          category: CategoryEnum.All,
-          subcategory: AllEnum.All,
-          html: '',
-          css: '',
-          img: [],
-          audio: [],
-          video: [],
-          draft: true,
-        }),
-      );
     }
 
     this.streamService.connectSocket();
@@ -228,27 +186,36 @@ export class BroadcastComponent implements OnInit, AfterViewInit, OnChanges, OnD
 
       this.streamId = await this.streamService.startProducing(this.localStream);
 
-      this.CurrentDoc!.title = this.infoComponent.title();
-      this.CurrentDoc!.info = this.infoComponent.info();
-      this.CurrentDoc!.heading = 'stream';
-      this.CurrentDoc!.category = this.infoComponent.filter().category;
-      this.CurrentDoc!.subcategory = this.infoComponent.filter().subcategory;
-      this.CurrentDoc!.html = this.streamId;
-      this.CurrentDoc!.draft = false;
+      const payload: HtmlDocument = {
+        userID: this.CurrentUser.ID,
+        title: this.infoComponent.title(),
+        info: this.infoComponent.info(),
+        heading: this.HEADING,
+        category: this.infoComponent.filter().category,
+        subcategory: this.infoComponent.filter().subcategory,
+        html: this.streamId,
+        css: '',
+        img: [],
+        audio: [],
+        video: [],
+        draft: false,
+      };
 
-      this.documentService.patch(this.CurrentDoc!.DocumentID, this.CurrentDoc!).subscribe();
+      this.CurrentDoc = this.CurrentDoc?.DocumentID
+        ? await firstValueFrom(this.documentService.patch(this.CurrentDoc.DocumentID, payload))
+        : await firstValueFrom(this.documentService.create(payload));
 
       this.startRecording();
 
-      this.chatService.join(this.streamId!);
+      this.chatService.join(this.streamId);
       this.chatSub = this.chatService.messages$.subscribe((msgs) => {
         this.messages = msgs;
         this.resolveNames(msgs);
       });
       this.pollSub = this.chatService.startPolling(1000).subscribe();
     } catch (err) {
-      this.isLive = false;
       console.error('startBroadcast error', err);
+      this.stopBroadcast(false);
       alert('Failed to start broadcast');
     }
   }
@@ -256,39 +223,64 @@ export class BroadcastComponent implements OnInit, AfterViewInit, OnChanges, OnD
   stopBroadcast(save = true): void {
     if (!save && this.mediaRecorder) this.mediaRecorder.onstop = null;
     this.stopRecording();
+
     this.chatSub?.unsubscribe();
     this.pollSub?.unsubscribe();
+    this.chatSub = undefined;
+    this.pollSub = undefined;
     if (this.streamId) this.chatService.deleteStream(this.streamId).subscribe();
     this.chatService.leave();
-    this.streamService.disconnectSocket();
-    if (this.localStream) this.localStream.getTracks().forEach((t) => t.stop());
+
     if (this.streamId) this.streamService.stopProducing(this.streamId);
+    this.streamService.disconnectSocket();
+
+    this.localStream?.getTracks().forEach((t) => t.stop());
+    this.localStream = null;
+
     this.isLive = false;
     this.streamId = null;
   }
 
   startRecording(): void {
     if (!this.localStream) return;
+
+    const mimeType = RECORDING_TYPES.find((t) => MediaRecorder.isTypeSupported(t)) ?? '';
+    const type = mimeType.split(';')[0] || 'video/webm';
+    const ext = type === 'video/mp4' ? 'mp4' : 'webm';
+
     this.recordedChunks = [];
-    this.mediaRecorder = new MediaRecorder(this.localStream, { mimeType: 'video/webm' });
+    this.mediaRecorder = new MediaRecorder(this.localStream, mimeType ? { mimeType } : undefined);
 
     this.mediaRecorder.ondataavailable = (e) => {
       if (e.data.size > 0) this.recordedChunks.push(e.data);
     };
 
     this.mediaRecorder.onstop = () => {
-      const blob = new Blob(this.recordedChunks, { type: 'video/webm' });
-      const file = new File([blob], `stream-${Date.now()}.webm`, { type: 'video/webm' });
+      const blob = new Blob(this.recordedChunks, { type });
+      const file = new File([blob], `stream-${Date.now()}.${ext}`, { type });
+      this.recordedChunks = [];
+
       this.videoService.upload(file, 'video').subscribe({
-        next: (res: any) => {
-          if (this.CurrentDoc) {
-            this.CurrentDoc.html = '';
-            this.CurrentDoc.video = [res.filename];
-            this.documentService.patch(this.CurrentDoc.DocumentID, this.CurrentDoc).subscribe();
+        next: (res) => {
+          const doc = this.CurrentDoc;
+          if (!doc?.DocumentID) {
+            this.route.navigate(['/site', this.HEADING]);
+            return;
           }
-          this.route.navigate(['/site/stream']);
+          this.documentService
+            .patch(doc.DocumentID, { html: '', video: [res.filename] })
+            .subscribe({
+              next: (updated) => {
+                this.CurrentDoc = updated;
+                this.route.navigate(['/site', this.HEADING]);
+              },
+              error: (err) => console.error('archive save failed', err),
+            });
         },
-        error: (err) => console.error('upload failed', err),
+        error: (err) => {
+          console.error('upload failed', err);
+          alert('Recording upload failed.');
+        },
       });
     };
 
@@ -296,8 +288,10 @@ export class BroadcastComponent implements OnInit, AfterViewInit, OnChanges, OnD
   }
 
   stopRecording(): void {
-    this.mediaRecorder?.stop();
+    if (this.mediaRecorder?.state !== 'inactive') this.mediaRecorder?.stop();
   }
+
+  /* ===================== CHAT ===================== */
 
   private resolveNames(msgs: ChatMessage[]): void {
     for (const id of new Set(msgs.map((m) => m.UserID))) {
@@ -312,42 +306,8 @@ export class BroadcastComponent implements OnInit, AfterViewInit, OnChanges, OnD
 
   sendMessage(): void {
     const text = this.chatInput.trim();
-    if (!text || !this.streamId) return;
+    if (!text || !this.streamId || !this.CurrentUser?.ID) return;
     this.chatInput = '';
-    this.chatService.send(this.CurrentUser!.ID, text).subscribe();
-  }
-
-  openViewerPreview(): void {
-    if (this.streamId) window.open(`/stream?id=${this.streamId}`, '_blank');
-  }
-
-  async loadProps(doc: HtmlDocumentExtended): Promise<void> {
-    this.videoProps = doc.video.filter((u) => u).length
-      ? await Promise.all(doc.video.filter((u) => u).map((url) => this.videoPropsFromUrl(url)))
-      : [{ type: '', size: 0, width: 0, height: 0, aspect: 0, url: '', file: new File([], '') }];
-    this.videoIndex = 0;
-  }
-
-  async videoPropsFromUrl(url: string): Promise<VideoProps> {
-    const fullUrl = `${this.IMAGE_REPO}/video/${url}`;
-    const res = await fetch(fullUrl);
-    const blob = await res.blob();
-    const file = new File([blob], url, { type: blob.type });
-    return new Promise((resolve) => {
-      const video = document.createElement('video');
-      video.onloadedmetadata = () => {
-        resolve({
-          type: blob.type,
-          size: blob.size,
-          width: video.videoWidth,
-          height: video.videoHeight,
-          aspect: video.videoWidth / video.videoHeight,
-          url,
-          file,
-        });
-        URL.revokeObjectURL(video.src);
-      };
-      video.src = URL.createObjectURL(blob);
-    });
+    this.chatService.send(this.CurrentUser.ID, text).subscribe();
   }
 }
