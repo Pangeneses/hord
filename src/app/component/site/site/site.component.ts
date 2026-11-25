@@ -37,6 +37,8 @@ type Section = (typeof SECTIONS)[number] | '';
 
 const HEADERS = ['compose', 'shoot', 'film', 'broadcast', 'record', 'list', 'sale'];
 
+let pageLoaded = false;
+
 const EDITOR_SECTION: Record<string, string> = {
   compose: 'article',
   shoot: 'gallery',
@@ -182,7 +184,10 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
         this.cdr.detectChanges();
       });
 
-    const editor = this.router.url.split(/[/?#]/).find((s) => s in EDITOR_SECTION);
+    const editor = pageLoaded
+      ? undefined
+      : this.router.url.split(/[/?#]/).find((s) => s in EDITOR_SECTION);
+    pageLoaded = true;
 
     if (this.router.url === '/site' || this.router.url === '/site/') {
       this.router.navigate(['/site', this.LANDING_DOC_ID]);
