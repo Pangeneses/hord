@@ -89,9 +89,7 @@ export class ShopComponent implements OnInit, OnDestroy {
   }
 
   private openSale(docID: string): void {
-    this.router.navigate(['/site/sale']).then(() => {
-      setTimeout(() => this.routerEventService.emit(this.HEADING, 'load', { docID }), 100);
-    });
+    this.router.navigate(['/site/sale', docID]);
   }
 
   onNew(): void {

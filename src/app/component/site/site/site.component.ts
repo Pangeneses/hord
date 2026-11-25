@@ -9,10 +9,9 @@ import {
   AfterViewInit,
 } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, merge, Subject, takeUntil } from 'rxjs';
-
-import { FormsModule } from '@angular/forms';
 
 import { UserService } from 'src/app/service/user.service';
 import { DocumentService } from 'src/app/service/document.service';
@@ -20,13 +19,13 @@ import { RouterEventService } from 'src/app/service/router.event.service';
 
 import { BlinkDirective } from 'src/app/directive/blink.directive';
 
+import { environment } from 'src/app/environments/environment';
+
 import { TitleComponent } from '../../utility/title/title.component';
 import { CalendarComponent } from '../../utility/calendar/calendar.component';
 import { FooterComponent } from '../footer/footer.component';
 import { PassportComponent } from '../../passport/passport/passport.component';
 import { ListViewComponent, ListViewSelection, ListViewBrowse } from '../../utility/listView/list.view.component';
-
-import { environment } from 'src/app/environments/environment';
 
 import { categoryTree, isStem, ListViewStem, RoleEnum } from 'src/app/types/enum.types';
 import { UserExtended } from 'src/app/types/user.types';
@@ -46,7 +45,6 @@ const EDITOR_SECTION: Record<string, string> = {
   broadcast: 'stream',
   record: 'album',
   list: 'shop',
-  sale: 'shop',
 };
 
 type Panel = 'nav' | 'info' | 'bio' | 'artists';

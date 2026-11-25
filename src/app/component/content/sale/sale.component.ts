@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
 
 import { DocumentService } from 'src/app/service/document.service';
@@ -49,16 +50,15 @@ export class SaleComponent implements OnInit, OnDestroy {
   constructor(
     private documentService: DocumentService,
     private routerEventService: RouterEventService,
+    private route: ActivatedRoute,
     private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
-    this.routerEventService
-      .on(this.HEADING)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(({ event, payload }) => {
-        if (event === 'load' && payload?.docID) this.load(payload.docID);
-      });
+    this.route.paramMap.pipe(takeUntil(this.destroy$)).subscribe((params) => {
+      const id = params.get('docid');
+      if (id) this.load(id);
+    });
   }
 
   ngOnDestroy(): void {

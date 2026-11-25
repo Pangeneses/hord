@@ -40,7 +40,7 @@ export const routes: Routes = [
       { path: 'record', component: RecordComponent },
       { path: 'shop', component: ShopComponent },
       { path: 'list', component: ListComponent },
-      { path: 'sale', component: SaleComponent },
+      { path: 'sale/:docid', component: SaleComponent },
     ],
   },
   { path: 'site/:docid', component: SiteComponent },

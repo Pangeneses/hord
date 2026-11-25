@@ -133,9 +133,7 @@ export class ListComponent implements OnInit, AfterViewInit, OnChanges, OnDestro
     }
     const docID = this.CurrentDoc?.DocumentID;
     if (docID) {
-      this.route.navigate(['/site/sale']).then(() => {
-        setTimeout(() => this.routerEventService.emit(this.HEADING, 'load', { docID }), 100);
-      });
+      this.route.navigate(['/site/sale', docID]);
     } else {
       this.route.navigate(['/site', this.HEADING]);
     }
