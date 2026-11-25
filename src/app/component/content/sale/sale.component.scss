@@ -40,6 +40,10 @@
   background-color: transparent;
 }
 
+.ux-nav-tab:hover {
+  filter: invert(47%) sepia(18%) saturate(1615%) hue-rotate(254deg) brightness(101%) contrast(91%);
+}
+
 .ux-nav-tab-img {
   flex: 1;
   max-width: 75%;
@@ -151,10 +155,6 @@
   flex: 1;
   object-fit: contain;
   max-height: 100%;
-}
-
-.ux-nav-tab {
-  cursor: pointer;
 }
 
 .ux-detail {
