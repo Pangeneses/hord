@@ -25,7 +25,11 @@ import { TitleComponent } from '../../utility/title/title.component';
 import { CalendarComponent } from '../../utility/calendar/calendar.component';
 import { FooterComponent } from '../footer/footer.component';
 import { PassportComponent } from '../../passport/passport/passport.component';
-import { ListViewComponent, ListViewSelection, ListViewBrowse } from '../../utility/listView/list.view.component';
+import {
+  ListViewComponent,
+  ListViewSelection,
+  ListViewBrowse,
+} from '../../utility/listView/list.view.component';
 
 import { categoryTree, isStem, ListViewStem, RoleEnum } from 'src/app/types/enum.types';
 import { UserExtended } from 'src/app/types/user.types';
@@ -118,6 +122,9 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
   isNavigate = false;
   isPassport = false;
 
+  private restoreCategory = '';
+  private restoreSubcategory = '';
+
   m_from: Date = new Date();
   m_to: Date = new Date();
 
@@ -180,6 +187,7 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
         this.syncRoute(e.urlAfterRedirects);
         this.listComponent?.reset();
         this.cdr.detectChanges();
+        this.applyRestore();
       });
 
     const editor = pageLoaded
@@ -249,17 +257,24 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   restoreTo(heading: string, category: string, subcategory: string): void {
-    const categoryStem = this.categoryTree.find((s) => s.id === category);
+    this.restoreCategory = category;
+    this.restoreSubcategory = subcategory;
+    this.router.navigate(['/site', heading]);
+  }
+
+  private applyRestore(): void {
+    if (!this.restoreCategory || !this.listComponent) return;
+
+    const categoryStem = this.categoryTree.find((s) => s.id === this.restoreCategory);
     const subcategoryStem = categoryStem?.children.find(
-      (s): s is ListViewStem => isStem(s) && s.label === subcategory,
+      (s): s is ListViewStem => isStem(s) && s.label === this.restoreSubcategory,
     );
 
-    this.router.navigate(['/site', heading]).then(() => {
-      setTimeout(() => {
-        if (categoryStem) this.listComponent?.enter(categoryStem);
-        if (subcategoryStem) this.listComponent?.enter(subcategoryStem);
-      }, 0);
-    });
+    this.restoreCategory = '';
+    this.restoreSubcategory = '';
+
+    if (categoryStem) this.listComponent.enter(categoryStem);
+    if (subcategoryStem) this.listComponent.enter(subcategoryStem);
   }
 
   setDocument(doc: HtmlDocumentExtended | null): void {
