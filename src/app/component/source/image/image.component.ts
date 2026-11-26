@@ -14,7 +14,7 @@ import {
   Input,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Subject } from 'rxjs';
+import { Subject, firstValueFrom } from 'rxjs';
 
 import { ImageService } from 'src/app/service/image.service';
 
@@ -111,55 +111,77 @@ export class ImageComponent implements OnInit, AfterViewInit, OnChanges, OnDestr
 
   isUploading = false;
 
-  onFileSelected(event: Event): void {
+  async onFileSelected(event: Event): Promise<void> {
     const input = event.target as HTMLInputElement;
-    if (!input.files?.length) return;
+    const files = Array.from(input.files ?? []);
+    input.value = '';
+    if (!files.length) return;
 
-    const file = input.files[0];
-
-    if (file.size > this.maxSize) {
-      alert(`File too large — max ${this.maxSize / 1024 / 1024}MB`);
-      input.value = '';
-      return;
+    const valid = files.filter(
+      (f) => /^image\/(jpeg|png|webp)$/.test(f.type) && f.size <= this.maxSize,
+    );
+    const skipped = files.length - valid.length;
+    if (skipped) {
+      alert(`${skipped} file(s) skipped — jpg/png/webp only, max ${this.maxSize / 1024 / 1024}MB`);
     }
+    if (!valid.length) return;
 
-    const tempUrl = URL.createObjectURL(file);
-    const img = new Image();
+    this.isUploading = true;
+    let slot = this.index;
 
-    img.onload = () => {
-      this.imgURL = tempUrl;
-      this.isUploading = true;
+    for (const [i, file] of valid.entries()) {
+      // this.uploadProgress = `${i + 1} / ${valid.length}`;
       this.cdr.detectChanges();
 
-      this.imageService.upload(file, 'image').subscribe({
-        next: (res) => {
-          URL.revokeObjectURL(tempUrl);
-          this.isUploading = false;
-          this.propertiesArray[this.index] = {
-            type: file.type,
-            size: file.size,
-            width: img.naturalWidth,
-            height: img.naturalHeight,
-            aspect: img.naturalWidth / img.naturalHeight,
-            url: res.filename,
-            file,
-          };
-          this.imgURL = `${this.IMAGE_REPO}/image/${res.filename}`;
-          this.cdr.detectChanges();
+      try {
+        const size = await this.imageSize(file);
+        const res = await firstValueFrom(this.imageService.upload(file, 'image'));
 
-          this.image.emit();
-        },
-        error: (err) => {
-          URL.revokeObjectURL(tempUrl);
-          this.isUploading = false;
-          this.imgURL = this.IMAGE_REPO + '/click.webp';
-          console.error('upload failed', err);
-        },
-      });
-    };
+        const props: ImageProps = {
+          type: file.type,
+          size: file.size,
+          width: size.width,
+          height: size.height,
+          aspect: size.width / size.height,
+          url: res.filename,
+          file,
+        };
 
-    img.src = tempUrl;
-    input.value = '';
+        if (this.propertiesArray[slot].url) {
+          slot += 1;
+          this.propertiesArray.splice(slot, 0, props);
+        } else {
+          this.propertiesArray[slot] = props;
+        }
+
+        this.index = slot;
+        this.imgURL = `${this.IMAGE_REPO}/image/${res.filename}`;
+        this.image.emit();
+      } catch (err) {
+        console.error('upload failed', file.name, err);
+      }
+    }
+
+    this.propertiesArray = [...this.propertiesArray];
+    this.isUploading = false;
+    // this.uploadProgress = '';
+    this.cdr.detectChanges();
+  }
+
+  private imageSize(file: File): Promise<{ width: number; height: number }> {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        resolve({ width: img.naturalWidth, height: img.naturalHeight });
+        URL.revokeObjectURL(url);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('Unreadable image'));
+      };
+      img.src = url;
+    });
   }
 
   onNew(): void {
