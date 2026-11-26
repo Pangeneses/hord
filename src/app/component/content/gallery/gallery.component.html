@@ -1,7 +1,7 @@
 <div class="ux-container">
   @if (userRole === RoleEnum.Baphomet) {
     <div class="ux-nav">
-      @if (this.CurrentDoc.img.length > 0 && this.CurrentDoc.img[0] !== '') {
+      @if (this.CurrentDoc.DocumentID) {
         @if (this.CurrentDoc) {
           <div class="ux-nav-btn" (click)="onLink()">
             <img class="ux-nav-img" src="/public/icons/link.svg" alt="Link" />
@@ -19,7 +19,7 @@
     </div>
   } @else {
     <div class="ux-nav">
-      @if (this.CurrentDoc.img.length > 0 && this.CurrentDoc.img[0] !== '') {
+      @if (this.CurrentDoc.DocumentID) {
         <div class="ux-nav-btn" (click)="onLink()">
           <img class="ux-nav-img" src="/public/icons/link.svg" alt="Link" />
         </div>

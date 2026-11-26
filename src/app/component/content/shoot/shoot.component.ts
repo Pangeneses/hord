@@ -55,6 +55,8 @@ export class ShootComponent implements OnInit, AfterViewInit, OnChanges, OnDestr
   isDelete = false;
   isExit = false;
 
+  isLoading = false;
+
   constructor(
     private userService: UserService,
     private routerEventService: RouterEventService,
@@ -76,11 +78,19 @@ export class ShootComponent implements OnInit, AfterViewInit, OnChanges, OnDestr
       .pipe(takeUntil(this.destroy$))
       .subscribe(({ event, payload }) => {
         if (event === 'load' && payload?.['docID']) {
+          this.isLoading = true;
           this.documentService.getByID(payload.docID).subscribe((document) => {
             this.CurrentDoc = document;
-            this.imageComponent.loadProps(this.CurrentDoc!).then(() => {
-              this.cdr.detectChanges();
-            });
+            this.imageComponent
+              .loadProps(document)
+              .then(() => {
+                this.isLoading = false;
+                this.cdr.detectChanges();
+              })
+              .catch((err) => {
+                console.error('loadProps failed', err);
+                alert('Could not load this gallery\'s images — saving is disabled to protect them.');
+              });
           });
         }
       });
@@ -111,6 +121,13 @@ export class ShootComponent implements OnInit, AfterViewInit, OnChanges, OnDestr
 
   update(save: boolean, draft: boolean, clear: boolean, de: boolean, exit: boolean): void {
     if (save) {
+      if (this.isLoading) {
+        alert('Images are still loading; try again in a moment.');
+        this.isDelete = false;
+        this.isExit = false;
+        return;
+      }
+
       if (!this.CurrentUser) {
         alert('No valid user; failed.');
         this.isDelete = false;
