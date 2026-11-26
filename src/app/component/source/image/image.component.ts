@@ -81,27 +81,36 @@ export class ImageComponent implements OnInit, AfterViewInit, OnChanges, OnDestr
   }
 
   async imgPropsFromUrl(url: string): Promise<ImageProps> {
-    const fullUrl = `${this.IMAGE_REPO}/image/${url}`;
-    const res = await fetch(fullUrl);
-    const blob = await res.blob();
-    const file = new File([blob], url, { type: blob.type });
+    const props: ImageProps = {
+      type: '',
+      size: 0,
+      width: 0,
+      height: 0,
+      aspect: 0,
+      url,
+      file: new File([], url),
+    };
 
-    return new Promise((resolve) => {
-      const img = new Image();
-      img.onload = () => {
-        resolve({
-          type: blob.type,
-          size: blob.size,
-          width: img.naturalWidth,
-          height: img.naturalHeight,
-          aspect: img.naturalWidth / img.naturalHeight,
-          url,
-          file,
-        });
-        URL.revokeObjectURL(img.src);
-      };
-      img.src = URL.createObjectURL(blob);
-    });
+    try {
+      const res = await fetch(`${this.IMAGE_REPO}/image/${url}`, { method: 'HEAD' });
+      props.type = res.headers.get('Content-Type') ?? '';
+      props.size = Number(res.headers.get('Content-Length') ?? 0);
+    } catch (err) {
+      console.error('image HEAD failed', url, err);
+    }
+
+    return props;
+  }
+
+  onImageLoad(event: Event): void {
+    const props = this.propertiesArray[this.index];
+    if (!props?.url || props.width) return;
+
+    const img = event.target as HTMLImageElement;
+    props.width = img.naturalWidth;
+    props.height = img.naturalHeight;
+    props.aspect = img.naturalHeight ? img.naturalWidth / img.naturalHeight : 0;
+    this.cdr.detectChanges();
   }
 
   onClick(): void {

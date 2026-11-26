@@ -8,7 +8,7 @@
     (change)="onFileSelected($event)"
   />
   <div class="ux-image">
-    <img class="ux-image-img" [src]="imgURL" alt="Image" (click)="onClick()" />
+        <img class="ux-image-img" [src]="imgURL" alt="Image" (click)="onClick()" (load)="onImageLoad($event)" />
   </div>
   <div class="ux-prop">
     <div class="ux-prop-lbl">Type</div>
