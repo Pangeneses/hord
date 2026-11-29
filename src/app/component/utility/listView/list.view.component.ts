@@ -106,6 +106,7 @@ export class ListViewComponent implements OnChanges {
     this.selectedId = '';
 
     if (this.listRestore.category) this.restorePending();
+    else if (forced && this.nodes.length === 1 && isStem(this.nodes[0])) this.enter(this.nodes[0]);
   }
 
   private restorePending(): void {
@@ -156,7 +157,7 @@ export class ListViewComponent implements OnChanges {
   private restore(categoryId: string, subcategoryId: string): void {
     const stem = this.findStem(categoryId);
     if (!stem) return;
-    this.enter(stem);
+    if (this.categoryId !== categoryId) this.enter(stem);
 
     const sub = this.findSub(stem, subcategoryId);
     if (sub) this.enter(sub);
