@@ -193,7 +193,18 @@ export class VideoComponent implements OnInit, AfterViewInit, OnChanges, OnDestr
   }
 
   onRemove(): void {
-    if (!this.propertiesArray[this.index].url) return;
+    if (!this.propertiesArray[this.index].url) {
+      // empty slot — nothing on the server, just drop it (always keep one slot)
+      if (this.propertiesArray.length > 1) {
+        this.propertiesArray.splice(this.index, 1);
+        this.index = Math.min(this.index, this.propertiesArray.length - 1);
+        this.videoURL = this.propertiesArray[this.index].url
+          ? `${this.VIDEO_REPO}/video/${this.propertiesArray[this.index].url}`
+          : '';
+        this.cdr.detectChanges();
+      }
+      return;
+    }
 
     this.videoService.delete('video', this.propertiesArray[this.index].url).subscribe({
       next: () => {

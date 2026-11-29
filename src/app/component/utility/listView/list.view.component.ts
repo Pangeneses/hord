@@ -29,6 +29,12 @@ export type ListViewBrowse = { category: string; subcategory: string };
 
 const HEADINGS = ['article', 'gallery', 'video', 'stream', 'album', 'shop'] as const;
 
+// Headings locked to a single category — the list opens straight into its subcategories.
+const FORCED_CATEGORY: Record<string, string> = {
+  shop: CategoryEnum.Shop,
+  album: CategoryEnum.Music,
+};
+
 @Component({
   selector: 'app-component-list-view',
   templateUrl: './list.view.component.html',
@@ -87,9 +93,9 @@ export class ListViewComponent implements OnChanges {
   /* ===================== NAVIGATION ===================== */
 
   reset(): void {
-    const isShop = this.heading === 'shop';
+    const forced = FORCED_CATEGORY[this.heading] ?? '';
     this.nodes = structuredClone(this.originalNodes).filter((n) =>
-      isShop ? n.id === CategoryEnum.Shop : n.id !== CategoryEnum.Shop,
+      forced ? n.id === forced : n.id !== CategoryEnum.Shop,
     );
     this.stack = [];
     this.current = this.nodes;
@@ -168,7 +174,10 @@ export class ListViewComponent implements OnChanges {
     const from = this.FromDate.toISOString();
     const to = this.ToDate.toISOString();
     const heading = this.heading;
-    if (!heading) {
+    if (!heading) {    const isShop = this.heading === 'shop';
+    this.nodes = structuredClone(this.originalNodes).filter((n) =>
+      isShop ? n.id === CategoryEnum.Shop : n.id !== CategoryEnum.Shop,
+    );
       console.error('List view: no content heading in route', this.router.url);
       return;
     }

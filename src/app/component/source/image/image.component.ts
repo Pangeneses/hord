@@ -210,7 +210,18 @@ export class ImageComponent implements OnInit, AfterViewInit, OnChanges, OnDestr
   }
 
   onRemove(): void {
-    if (!this.propertiesArray[this.index].url) return;
+    if (!this.propertiesArray[this.index].url) {
+      // empty slot — nothing on the server, just drop it (always keep one slot)
+      if (this.propertiesArray.length > 1) {
+        this.propertiesArray.splice(this.index, 1);
+        this.index = Math.min(this.index, this.propertiesArray.length - 1);
+        this.imgURL = this.propertiesArray[this.index].url
+          ? `${this.IMAGE_REPO}/image/${this.propertiesArray[this.index].url}`
+          : this.IMAGE_REPO + '/click.webp';
+        this.cdr.detectChanges();
+      }
+      return;
+    }
 
     this.imageService.delete('image', this.propertiesArray[this.index].url).subscribe({
       next: () => {
