@@ -63,6 +63,10 @@ caption {
   height: 100%;
 }
 
+html {
+  font-size: calc(100vw * 16 / 1920);
+}
+
 body {
   font-family: Roboto, 'Helvetica Neue', sans-serif;
 }
