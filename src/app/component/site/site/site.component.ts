@@ -32,20 +32,9 @@ import {
   ListViewBrowse,
 } from '../../utility/listView/list.view.component';
 
-import {
-    AllEnum,
-  CategoryEnum,
-  CategoryFilter,
-  categoryTree,
-  isStem,
-  ListViewStem,
-  MusicEnum,
-  RoleEnum,
-  SubcategoryEnum,
-} from 'src/app/types/enum.types';
+import { categoryTree, isStem, ListViewStem, RoleEnum } from 'src/app/types/enum.types';
 import { UserExtended } from 'src/app/types/user.types';
 import { HtmlDocumentExtended } from 'src/app/types/document.types';
-import { CategoryComponent } from '../../utility/category/category.component';
 
 const SECTIONS = ['article', 'gallery', 'video', 'stream', 'album', 'shop'] as const;
 type Section = (typeof SECTIONS)[number] | '';
@@ -80,7 +69,6 @@ type PanelTab = { key: Panel; icon: string; alt: string };
     BlinkDirective,
     FormsModule,
     TitleComponent,
-    CategoryComponent,
   ],
   templateUrl: './site.component.html',
   styleUrl: './site.component.scss',
@@ -114,7 +102,6 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
   @Input() CurrentUser: UserExtended | null = null;
 
   CurrentDocument: HtmlDocumentExtended | null = null;
-    categoryFilter: CategoryFilter = { category: CategoryEnum.All, subcategory: AllEnum.All };
 
   Artist: UserExtended = {
     ID: '',
@@ -229,7 +216,7 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
     event.preventDefault();
     sessionStorage.removeItem('site_intentional');
   }
-  
+
   /* ===================== ROUTE ===================== */
 
   private syncRoute(url: string): void {
@@ -274,10 +261,6 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
 
   setDocument(doc: HtmlDocumentExtended | null): void {
     this.CurrentDocument = doc;
-    this.categoryFilter = {
-      category: (doc?.category ?? CategoryEnum.All) as CategoryEnum,
-      subcategory: (doc?.subcategory ?? AllEnum.All) as SubcategoryEnum,
-    };
     this.loadArtist(doc?.userID ?? '');
   }
 
