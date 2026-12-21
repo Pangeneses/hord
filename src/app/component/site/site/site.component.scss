@@ -274,7 +274,11 @@
 
 .ux-category {
   flex: 0 0 2.5rem;
+  font-size: 1.5rem;
   min-height: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
   padding: 0.25rem;
   border: 1px solid black;
 }
