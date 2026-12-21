@@ -273,8 +273,10 @@
 }
 
 .ux-category {
-    flex: 0 0 5rem;
-    min-height: 0;
+  flex: 0 0 2.5rem;
+  min-height: 0;
+  padding: 0.25rem;
+  border: 1px solid black;
 }
 
 .ux-info-date {
