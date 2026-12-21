@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 
@@ -99,7 +99,12 @@ export class CategoryComponent {
     this.isSubcategoryOpen = false;
   }
 
+  @Input()
   get filter(): CategoryFilter {
     return { category: this.selectedCategory, subcategory: this.selectedSubcategory };
+  }
+  set filter(value: CategoryFilter) {
+    this.selectedCategory = value.category;
+    this.selectedSubcategory = value.subcategory;
   }
 }

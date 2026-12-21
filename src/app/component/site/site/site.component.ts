@@ -32,9 +32,18 @@ import {
   ListViewBrowse,
 } from '../../utility/listView/list.view.component';
 
-import { categoryTree, isStem, ListViewStem, RoleEnum } from 'src/app/types/enum.types';
+import {
+  CategoryEnum,
+  CategoryFilter,
+  categoryTree,
+  isStem,
+  ListViewStem,
+  MusicEnum,
+  RoleEnum,
+} from 'src/app/types/enum.types';
 import { UserExtended } from 'src/app/types/user.types';
 import { HtmlDocumentExtended } from 'src/app/types/document.types';
+import { CategoryComponent } from '../../utility/category/category.component';
 
 const SECTIONS = ['article', 'gallery', 'video', 'stream', 'album', 'shop'] as const;
 type Section = (typeof SECTIONS)[number] | '';
@@ -69,6 +78,7 @@ type PanelTab = { key: Panel; icon: string; alt: string };
     BlinkDirective,
     FormsModule,
     TitleComponent,
+    CategoryComponent,
   ],
   templateUrl: './site.component.html',
   styleUrl: './site.component.scss',
@@ -216,6 +226,11 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
     event.preventDefault();
     sessionStorage.removeItem('site_intentional');
   }
+
+  categoryFilter: CategoryFilter = {
+    category: this.CurrentDocument!.category,
+    subcategory: this.CurrentDocument!.subcategory,
+  };
 
   /* ===================== ROUTE ===================== */
 

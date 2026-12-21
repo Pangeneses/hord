@@ -78,6 +78,7 @@
                   [ngModel]="CurrentDocument?.title ?? ''"
                 />
                 <div class="ux-info-desc">{{ CurrentDocument?.info }}</div>
+                <app-component-category class="ux-category" [filter]="categoryFilter"></app-component-category>
                 <div class="ux-info-date">
                   {{ CurrentDocument?.CreatedDate | date: 'MMM d, y h:mm a' }}
                 </div>
