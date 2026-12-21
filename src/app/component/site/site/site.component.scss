@@ -272,6 +272,11 @@
   border: 1px solid black;
 }
 
+.ux-category {
+    flex: 0 0 5rem;
+    min-height: 0;
+}
+
 .ux-info-date {
   flex: 0 0 2rem;
   font-size: 1rem;
