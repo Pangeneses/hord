@@ -226,12 +226,12 @@ export class SiteComponent implements OnInit, AfterViewInit, OnDestroy {
     event.preventDefault();
     sessionStorage.removeItem('site_intentional');
   }
-
+/*
   categoryFilter: CategoryFilter = {
     category: this.CurrentDocument!.category,
     subcategory: this.CurrentDocument!.subcategory,
   };
-
+*/
   /* ===================== ROUTE ===================== */
 
   private syncRoute(url: string): void {
